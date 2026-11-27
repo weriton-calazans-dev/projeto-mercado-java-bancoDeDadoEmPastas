@@ -2,17 +2,22 @@ package mercado.view;
 
 import mercado.controller.InterProprietarioController;
 
+// Classe de visualização responsável pelo menu e fluxo do proprietário no console
 public class MenuProprietario implements InterLeituraScanner, InterMenuProprietario {
 
+    // Dependência da camada de controle (abstração para cadastrar/gerenciar proprietário)
     private InterProprietarioController interProprietarioController;
 
+    // Construtor padrão sem argumentos
     public MenuProprietario(){
     }
 
+    // Construtor que recebe e injeta o controller do proprietário
     public MenuProprietario(InterProprietarioController interProprietarioController){
         this.interProprietarioController = interProprietarioController;
     }
 
+    // Exibe as opções iniciais da área do proprietário no console
     public void proprietarioMenu(){
         System.out.println("-----------------Bem Vindo---------------\n" +
                            "-------------Area do Proprietário--------\n" +
@@ -22,27 +27,35 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
                            "------------------(1 ou 2)----------------\n");
     }
 
+    // Coleta os dados do proprietário e da loja via console e envia ao controller
     @Override
     public void cadastraProprietario() {
         try{
             System.out.println("-----------Cadastro do Proprietário-------------");
             System.out.println();
+
+            // Lê e valida cada campo usando os métodos default herdados de InterLeituraScanner
             String nome= leituraNome();
             String cpf = leituraCpf();
             String senha = senha();
             String enderecoDaLoja = enderecoDaLoja();
             String nomeDaLoja = nomeDaLoja();
 
+            // Delega a regra de negócio e persistência ao controller
+            // Atenção à ordem dos argumentos esperados pelo método do controller: (cpf, endereco, nomeLoja, nome, senha)
             interProprietarioController.cadastraProprietario(cpf,enderecoDaLoja,nomeDaLoja,nome,senha);
 
+            // Confirma o cadastro apenas se nenhuma exceção for lançada acima
             System.out.println("\nProprietário cadastrado com sucesso.");
             System.out.println();
 
         } catch (RuntimeException e) {
+            // Exibe a mensagem de erro caso ocorra falha/exceção durante o cadastro
             System.out.println(e.getMessage());
         }
     }
 
+    // Método reservado para o fluxo de acesso a um mercado já existente
     public void acessarMercado() {
 
     }

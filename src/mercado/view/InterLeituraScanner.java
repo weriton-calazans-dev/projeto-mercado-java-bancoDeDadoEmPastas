@@ -5,16 +5,23 @@ import mercado.util.ValidacaoUtil;
 import java.math.BigDecimal;
 import java.util.Scanner;
 
+// Interface que centraliza métodos padrão de leitura de dados do console via Scanner
 public interface InterLeituraScanner {
 
+    // Em interfaces, atributos são implicitamente public, static e final.
+    // Compartilha uma única instância de Scanner lendo da entrada padrão (System.in).
     Scanner input = new Scanner(System.in);
 
+    // O modificador 'default' permite que o método da interface tenha implementação padrão,
+    // podendo ser usado diretamente pelas classes que implementam a interface ou sobrescrito.
 
+    // Lê e retorna uma linha de texto genérica informada pelo usuário
     default String escolhaUsuario(){
         String escolhaUsuario = input.nextLine();
         return escolhaUsuario;
     }
 
+    // Solicita e valida o CPF repetidamente até que ValidacaoUtil.validarCpf retorne true
     default String leituraCpf (){
         String numeroCpf;
         Boolean validar;
@@ -29,6 +36,8 @@ public interface InterLeituraScanner {
 
         return numeroCpf;
     }
+
+    // Solicita e valida o nome repetidamente aceitando apenas letras conforme ValidacaoUtil
     default String leituraNome () {
         String nomePessoa;
         Boolean validar;
@@ -44,38 +53,51 @@ public interface InterLeituraScanner {
 
         return nomePessoa;
     }
+
+    // Lê e retorna o número de celular digitado no console
     default String numeroCelular(){
         System.out.println("Digite o número do celular: ");
         String numeroCelular = input.nextLine();
         return numeroCelular;
     }
+
+    // Lê e retorna o nome do produto
     default String nomeProduto(){
         System.out.println("Digite o nome do produto: ");
         String produto = input.nextLine();
         return produto;
     }
+
+    // Lê um código de barras inteiro e consome a quebra de linha pendente com nextLine()
     default Integer codigoDeBarra(){
         System.out.println("Digite o número do código de barra: ");
         Integer codigoDeBarra = input.nextInt();
         input.nextLine();
         return codigoDeBarra;
     }
+
+    // Lê e retorna o preço de venda como BigDecimal (evita imprecisão de ponto flutuante em valores monetários)
     default BigDecimal precoDeVenda(){
         System.out.println("Digite o preço de venda: ");
         BigDecimal precoDeVenda = input.nextBigDecimal();
         return precoDeVenda;
     }
+
+    // Lê e retorna a quantidade de pacotes na entrada de estoque
     default Integer quantidadePacoteEntrada(){
         System.out.println("Digite a quantidade de pacote de entrada: ");
         Integer quantidadePacoteEntrada = input.nextInt();
         return quantidadePacoteEntrada;
     }
+
+    // Lê e retorna o preço de compra por pacote como BigDecimal
     default BigDecimal precoDaCompra(){
         System.out.println("Digite o valor da compro do produto por pacote: ");
         BigDecimal precoDaCompra = input.nextBigDecimal();
         return precoDaCompra;
     }
 
+    // Solicita e valida a senha repetidamente (mínimo de 6 dígitos segundo regra/mensagem)
     default String senha(){
         String senha;
         Boolean validar;
@@ -90,6 +112,8 @@ public interface InterLeituraScanner {
 
         return senha;
     }
+
+    // Solicita e valida o endereço da loja seguindo o formato esperado por ValidacaoUtil
     default String enderecoDaLoja(){
         String enderecoDaLoja;
         Boolean validar;
@@ -105,6 +129,8 @@ public interface InterLeituraScanner {
 
         return enderecoDaLoja;
     }
+
+    // Solicita e valida o nome da loja usando a mesma validação de nome
     default String nomeDaLoja(){
         String nomeDaLoja;
         Boolean validar;
@@ -120,6 +146,8 @@ public interface InterLeituraScanner {
 
         return nomeDaLoja;
     }
+
+    // Lê uma quantidade de pacotes inteira e limpa o buffer da quebra de linha com nextLine()
     default Integer quantidadeDePacote(){
         System.out.println("Digite a quantidade de pacote: ");
         Integer quantidadeDePacote = input.nextInt();
@@ -127,6 +155,7 @@ public interface InterLeituraScanner {
         return quantidadeDePacote;
     }
 
+    // Fecha o Scanner (atenção: fechar Scanner em System.in também encerra System.in na JVM)
     default void fecharScaner (){
         input.close();
     }

@@ -6,16 +6,23 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 
+// Implementa as operações de sistema de arquivos e escrita em CSV usando java.nio.file
 public class GerenciadorDeDadosDAO implements InterGerenciadorDeDadosDAO {
 
+    // Verifica se o diretório ou arquivo informado já existe no sistema de arquivos
+    @Override
     public Boolean verificadorCaminhoExiste(Path caminho){
         return Files.exists(caminho);
     }
 
+    // Verifica se o diretório ou arquivo informado não existe no sistema de arquivos
+    @Override
     public Boolean verificadorCaminhoNaoExiste(Path caminho){
         return Files.notExists(caminho);
     }
 
+    // Cria o diretório e eventuais pastas pai inexistentes; retorna true se bem-sucedido
+    @Override
     public Boolean criarPasta(Path caminho){
         try {
             Files.createDirectories(caminho);
@@ -25,6 +32,8 @@ public class GerenciadorDeDadosDAO implements InterGerenciadorDeDadosDAO {
         }
     }
 
+    // Cria um novo arquivo CSV vazio no caminho indicado; retorna true se bem-sucedido
+    @Override
     public Boolean criarArquivoCsv(Path caminho){
         try {
             Files.createFile(caminho);
@@ -34,35 +43,38 @@ public class GerenciadorDeDadosDAO implements InterGerenciadorDeDadosDAO {
         }
     }
 
+    // Escreve a linha inicial (ex.: cabeçalho) em UTF-8 quando a condição 'caminho' for verdadeira
+    @Override
     public void escritaDaPrimeiraLinha(Boolean caminho, String primeiraLinha,Path caminhoArquivo){
         if(caminho){
             try {
-                Files.writeString(caminhoArquivo,primeiraLinha,StandardCharsets.UTF_8,StandardOpenOption.APPEND,StandardOpenOption.CREATE);
+                // APPEND adiciona ao final; CREATE cria o arquivo caso ele ainda não exista
+                Files.writeString(
+                        caminhoArquivo,
+                        primeiraLinha,
+                        StandardCharsets.UTF_8,
+                        StandardOpenOption.APPEND,
+                        StandardOpenOption.CREATE);
             } catch (IOException e) {
                 throw new RuntimeException("Erro ao escrever a primeira linha do arquivo. ");
             }
         }
     }
 
+    // Acrescenta uma linha de texto em UTF-8 no arquivo CSV informado; retorna true se bem-sucedido
+    @Override
     public Boolean escreverArquivoCsv(String linhaDaEscrita,Path caminho){
         try {
-            Files.writeString(caminho,linhaDaEscrita, StandardCharsets.UTF_8, StandardOpenOption.APPEND,StandardOpenOption.CREATE);
+            Files.writeString(
+                    caminho,
+                    linhaDaEscrita,
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.APPEND,
+                    StandardOpenOption.CREATE);
             return true;
         } catch (IOException e) {
             throw new RuntimeException("Erro ao escrever arquivo. ");
         }
     }
 
-
-
-
-    //salvar na tabela csv
-
-    //buscar na tabela csv
-
-    //listar todos os produtos
-
-    //atualizar produtos
-
-    //deletar produtos
 }

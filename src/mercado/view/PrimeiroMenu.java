@@ -1,5 +1,7 @@
 package mercado.view;
 
+import mercado.interfaces.proprietario.InterMenuProprietario;
+
 // Classe de menu inicial que implementa InterLeituraScanner para herdar métodos padrão de leitura do console
 public class PrimeiroMenu implements InterLeituraScanner {
 

@@ -1,4 +1,4 @@
-package mercado.view;
+package mercado.interfaces.proprietario;
 
 // Contrato que define as operações de interface/fluxo disponíveis para o menu do proprietário
 public interface InterMenuProprietario {

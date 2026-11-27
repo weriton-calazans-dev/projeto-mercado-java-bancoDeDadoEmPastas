@@ -1,4 +1,4 @@
-package mercado.dao.repository;
+package mercado.interfaces.proprietario;
 
 import mercado.model.entities.Proprietario;
 

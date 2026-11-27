@@ -1,10 +1,11 @@
 package mercado.controller;
 
-import mercado.dao.repository.InterProprietarioDAO;
+import mercado.interfaces.proprietario.InterProprietarioDAO;
+import mercado.interfaces.proprietario.InterProprietarioController;
 import mercado.model.entities.Proprietario;
 
 // Implementa as operações de controle do proprietário, mediando a view e a camada de persistência (DAO)
-public class ProprietarioController implements InterProprietarioController{
+public class ProprietarioController implements InterProprietarioController {
 
     // Dependência da abstração do DAO para persistir ou consultar dados de proprietário
    private InterProprietarioDAO interProprietarioDAO;

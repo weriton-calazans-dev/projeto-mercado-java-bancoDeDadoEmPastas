@@ -1,6 +1,7 @@
 package mercado.view;
 
-import mercado.controller.InterProprietarioController;
+import mercado.interfaces.proprietario.InterMenuProprietario;
+import mercado.interfaces.proprietario.InterProprietarioController;
 
 // Classe de visualização responsável pelo menu e fluxo do proprietário no console
 public class MenuProprietario implements InterLeituraScanner, InterMenuProprietario {

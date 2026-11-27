@@ -1,4 +1,4 @@
-package mercado.controller;
+package mercado.interfaces.proprietario;
 
 // Contrato que define as operações de controle disponíveis para o fluxo do proprietário
 public interface InterProprietarioController {

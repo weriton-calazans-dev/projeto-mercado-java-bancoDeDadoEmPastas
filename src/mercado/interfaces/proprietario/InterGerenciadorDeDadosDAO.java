@@ -1,4 +1,4 @@
-package mercado.dao.repository;
+package mercado.interfaces.proprietario;
 
 import java.nio.file.Path;
 

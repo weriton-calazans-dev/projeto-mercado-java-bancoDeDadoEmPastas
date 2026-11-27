@@ -1,5 +1,7 @@
 package mercado.dao.repository;
 
+import mercado.interfaces.proprietario.InterGerenciadorDeDadosDAO;
+import mercado.interfaces.proprietario.InterProprietarioDAO;
 import mercado.model.entities.Proprietario;
 import mercado.util.CaminhosDados;
 import java.nio.file.Path;

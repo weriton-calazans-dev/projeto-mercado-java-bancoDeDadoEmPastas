@@ -56,8 +56,6 @@ public class PrimeiroMenu implements InterLeituraScanner {
 
         }
 
-        // Encerra o Scanner ao final da execução do método
-        fecharScaner();
     }
 
 

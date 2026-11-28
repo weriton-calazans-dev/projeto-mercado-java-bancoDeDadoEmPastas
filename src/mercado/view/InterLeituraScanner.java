@@ -121,7 +121,7 @@ public interface InterLeituraScanner {
             System.out.println("Digite o endereço da loja: ");
             System.out.println("ex: rua: -------,número: --,bairro: -----,cidade: ------");
             enderecoDaLoja = input.nextLine();
-            validar = ValidacaoUtil.valiarEnderecoDaLoja(enderecoDaLoja);
+            validar = ValidacaoUtil.validarEnderecoDaLoja(enderecoDaLoja);
             if (!validar){
                 System.out.println("Endereço invalido digite com forme o exemplo a cima! ");
             }

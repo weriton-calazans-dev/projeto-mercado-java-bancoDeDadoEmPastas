@@ -31,8 +31,7 @@ public class ProprietarioController implements InterProprietarioController {
 
        } catch (RuntimeException e) {
            // Relança uma nova RuntimeException mantendo a mensagem original
-           // (atenção: passar 'e' como causa preserva o stack trace original)
-           throw new RuntimeException(e.getMessage());
+           throw new RuntimeException(e.getMessage(), e);
        }
    }
 

@@ -1,6 +1,6 @@
-package mercado.dao.repository;
+package mercado.dao;
 
-import mercado.interfaces.proprietario.InterGerenciadorDeDadosDAO;
+import mercado.interfaces.InterGerenciadorDeDadosDAO;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

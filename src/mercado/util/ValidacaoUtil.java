@@ -9,52 +9,38 @@ public class ValidacaoUtil {
     // Aceita exatamente 9 dígitos, um hífen e 2 dígitos (ex.: 123456789-00)
     private static final String regraCpf = "^[0-9]{9}-[0-9]{2}$";
 
-    // Aceita DDD de 2 dígitos seguido de 9 dígitos (ex.: 81999999999)
+    // Aceita DDD de 2 dígitos seguidos de 9 dígitos (ex.: 81999999999)
     private static final String regraNumeroCelular = "^([0-9]{2})[0-9]{9}$";
 
     // Aceita letras (maiúsculas/minúsculas) e números, com no mínimo 6 caracteres
     private static final String regraSenha = "^[0-9A-Za-z]{6,}$";
 
     // Valida o formato "rua: ..., número: ..., bairro: ..., cidade: ..." com espaços opcionais após ':' e ','
-    private static final String regraEnderecoDaLoja = "^rua:\s*[a-zA-ZÀ-ÿ ]+,\s*número:\s*[0-9]+,\s*bairro:\s*[a-zA-ZÀ-ÿ ]+,\s*cidade:\s*[a-zA-ZÀ-ÿ ]+$";
+    private static final String regraEnderecoDaLoja =
+            "^rua:\s*[a-zA-ZÀ-ÿ ]+,\s*número:\s*[0-9]+,\s*bairro:\s*[a-zA-ZÀ-ÿ ]+,\s*cidade:\s*[a-zA-ZÀ-ÿ ]+$";
 
     // Valida se o nome atende à regra de letras e espaços
     public static Boolean validarNome(String nome){
-        if(nome.matches(regraNome)) {
-            return true;
-        }
-        return false;
+        return nome != null && nome.strip().matches(regraNome);
     }
 
     // Valida se o CPF segue o padrão de 9 dígitos, hífen e 2 dígitos
     public static Boolean validarCpf(String cpf){
-       if (cpf.matches(regraCpf)) {
-            return true;
-       }
-       return false;
+        return cpf != null && cpf.strip().matches(regraCpf);
     }
 
     // Valida se o celular possui 2 dígitos de DDD + 9 dígitos de número
     public static Boolean validarNumeroCelular(String numeroCelular){
-        if (numeroCelular.matches(regraNumeroCelular)){
-            return true;
-        }
-        return false;
+        return numeroCelular != null && numeroCelular.strip().matches(regraNumeroCelular);
     }
 
     // Valida se a senha contém ao menos 6 caracteres alfanuméricos
     public static Boolean validarSenha(String senha){
-        if (senha.matches(regraSenha)){
-            return true;
-        }
-        return false;
+        return senha != null && senha.strip().matches(regraSenha);
     }
 
     // Valida se o endereço da loja corresponde ao formato estruturado esperado
-    public static Boolean valiarEnderecoDaLoja(String enderecoDaLoja){
-        if (enderecoDaLoja.matches(regraEnderecoDaLoja)){
-            return true;
-        }
-        return false;
+    public static Boolean validarEnderecoDaLoja(String enderecoDaLoja){
+        return enderecoDaLoja != null && enderecoDaLoja.strip().matches(regraEnderecoDaLoja);
     }
 }

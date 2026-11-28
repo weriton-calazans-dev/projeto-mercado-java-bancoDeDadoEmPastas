@@ -1,4 +1,4 @@
-package mercado.interfaces.proprietario;
+package mercado.interfaces;
 
 import java.nio.file.Path;
 

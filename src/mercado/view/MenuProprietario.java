@@ -42,8 +42,9 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
             String enderecoDaLoja = enderecoDaLoja();
             String nomeDaLoja = nomeDaLoja();
 
+            interProprietarioController.verificacaoDeCadastroExiste(cpf,nomeDaLoja);
+
             // Delega a regra de negócio e persistência ao controller
-            // Atenção à ordem dos argumentos esperados pelo método do controller: (cpf, endereco, nomeLoja, nome, senha)
             interProprietarioController.cadastraProprietario(cpf,enderecoDaLoja,nomeDaLoja,nome,senha);
 
             // Confirma o cadastro apenas se nenhuma exceção for lançada acima

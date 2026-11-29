@@ -3,6 +3,9 @@ package mercado.controller;
 import mercado.interfaces.proprietario.InterProprietarioDAO;
 import mercado.interfaces.proprietario.InterProprietarioController;
 import mercado.model.entities.Proprietario;
+import mercado.util.CaminhosDados;
+
+import java.nio.file.Path;
 
 // Implementa as operações de controle do proprietário, mediando a view e a camada de persistência (DAO)
 public class ProprietarioController implements InterProprietarioController {
@@ -34,6 +37,13 @@ public class ProprietarioController implements InterProprietarioController {
            throw new RuntimeException(e.getMessage(), e);
        }
    }
+
+    @Override
+    public Boolean verificacaoDeCadastroExiste(String cpf, String nomeDaLoja) {
+
+
+        return null;
+    }
 
     // Método reservado para o fluxo de acesso ao mercado (ainda não implementado)
     @Override

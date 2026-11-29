@@ -4,6 +4,8 @@ import mercado.interfaces.InterGerenciadorDeDadosDAO;
 import mercado.interfaces.proprietario.InterProprietarioDAO;
 import mercado.model.entities.Proprietario;
 import mercado.util.CaminhosDados;
+import mercado.util.Codificador;
+
 import java.nio.file.Path;
 
 // Implementa a persistência de dados do proprietário e a estrutura inicial de pastas/arquivos CSV
@@ -70,7 +72,7 @@ public class ProprietarioDAO implements InterProprietarioDAO {
                    String.valueOf(proprietario.getCpf()),
                    proprietario.getNomeDaLoja(),
                    proprietario.getEnderecoDaLoja(),
-                   String.valueOf(proprietario.getSenha())
+                   Codificador.codificaSenha(String.valueOf(proprietario.getSenha()))
            );
 
            // Grava a linha no CSV de proprietários

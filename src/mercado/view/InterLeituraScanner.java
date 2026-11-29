@@ -15,9 +15,18 @@ public interface InterLeituraScanner {
     // O modificador 'default' permite que o método da interface tenha implementação padrão,
     // podendo ser usado diretamente pelas classes que implementam a interface ou sobrescrito.
 
-    // Lê e retorna uma linha de texto genérica informada pelo usuário
+    // Solicita e valida a entrada repetidamente até que ValidacaoUtil.validarEntradaUsuario retorne true
     default String escolhaUsuario(){
-        String escolhaUsuario = input.nextLine();
+       String escolhaUsuario;
+       Boolean validar;
+       do{
+        escolhaUsuario = input.nextLine();
+        validar = ValidacaoUtil.validarEntradaUsuario(escolhaUsuario);
+        if (!validar){
+            System.out.println("Opção invalida! ");
+        }
+       } while (validar == false);
+
         return escolhaUsuario;
     }
 

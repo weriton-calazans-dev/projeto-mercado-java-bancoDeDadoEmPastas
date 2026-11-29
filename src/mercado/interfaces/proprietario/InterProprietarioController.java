@@ -7,6 +7,8 @@ public interface InterProprietarioController {
     // Cadastra um novo proprietário e sua loja com os dados informados pela view
     void cadastraProprietario(String cpf,String enderecoDaLoja,String nomeDaLoja,String nome,String senha);
 
+    Boolean verificacaoDeCadastroExiste(String cpf,String nomeDaLoja);
+
     // Inicia ou processa o fluxo de acesso a um mercado já cadastrado
     void acessarMercado();
 }

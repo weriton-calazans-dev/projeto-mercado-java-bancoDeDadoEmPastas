@@ -14,10 +14,8 @@ public class Codificador {
     private static final int KEY_LENGTH = 256;    // Tamanho da chave em bits
     private static final int SALT_LENGTH = 16;    // Tamanho do salt em bytes
 
-    /**
-     * Gera um hash seguro para a senha combinada com um salt aleatório.
-     */
-    public static String codificaSenha (String password) {
+    //Gera um hash seguro para a senha combinada com um salt aleatório.
+    public static String codificaSenha (String senha) {
         try {
             // 1. Gerar um Salt aleatório
             SecureRandom random = new SecureRandom();
@@ -25,7 +23,7 @@ public class Codificador {
             random.nextBytes(salt);
 
             // 2. Aplicar o algoritmo PBKDF2
-            PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, ITERATIONS, KEY_LENGTH);
+            PBEKeySpec spec = new PBEKeySpec(senha.toCharArray(), salt, ITERATIONS, KEY_LENGTH);
             SecretKeyFactory factory = SecretKeyFactory.getInstance(ALGORITHM);
             byte[] hash = factory.generateSecret(spec).getEncoded();
 
@@ -41,18 +39,16 @@ public class Codificador {
         }
     }
 
-    /**
-     * Verifica se a senha digitada confere com o hash salvo no banco.
-     */
-    public static boolean verificaSenha (String password, String storedData) {
+    //Verifica se a senha digitada confere com o hash salvo no banco.
+    public static boolean verificaSenha (String senha, String senhaArmazenada) {
         try {
             // 1. Separar o Salt e o Hash salvos
-            String[] parts = storedData.split(":");
+            String[] parts = senhaArmazenada.split(":");
             byte[] salt = Base64.getDecoder().decode(parts[0]);
             byte[] storedHash = Base64.getDecoder().decode(parts[1]);
 
             // 2. Rodar o mesmo algoritmo na senha digitada usando o MESMO salt
-            PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, ITERATIONS, KEY_LENGTH);
+            PBEKeySpec spec = new PBEKeySpec(senha.toCharArray(), salt, ITERATIONS, KEY_LENGTH);
             SecretKeyFactory factory = SecretKeyFactory.getInstance(ALGORITHM);
             byte[] testHash = factory.generateSecret(spec).getEncoded();
 

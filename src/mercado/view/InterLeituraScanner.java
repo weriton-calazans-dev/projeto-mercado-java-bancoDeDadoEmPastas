@@ -1,7 +1,6 @@
 package mercado.view;
 
 import mercado.util.ValidacaoUtil;
-
 import java.math.BigDecimal;
 import java.util.Scanner;
 

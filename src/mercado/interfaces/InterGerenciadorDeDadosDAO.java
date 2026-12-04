@@ -25,4 +25,11 @@ public interface InterGerenciadorDeDadosDAO {
     // Acrescenta ou escreve uma linha de dados no arquivo CSV indicado e retorna se a operação teve sucesso
     Boolean escreverArquivoCsv(String linhaDaEscrita,Path caminho);
 
+
+    // listar todos os produtos
+
+    // atualizar produtos
+
+    // deletar produtos
+
 }

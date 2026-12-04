@@ -9,12 +9,14 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
     // Dependência da camada de controle (abstração para cadastrar/gerenciar proprietário)
     private InterProprietarioController interProprietarioController;
 
+
     // Construtor padrão sem argumentos
     public MenuProprietario(){
     }
 
     // Construtor que recebe e injeta o controller do proprietário
     public MenuProprietario(InterProprietarioController interProprietarioController){
+
         this.interProprietarioController = interProprietarioController;
     }
 
@@ -38,18 +40,20 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
             // Lê e valida cada campo usando os métodos default herdados de InterLeituraScanner
             String nome= leituraNome();
             String cpf = leituraCpf();
+            if (interProprietarioController.verificacaoDeCadastroExiste(cpf)){
+                System.out.println("Proprietário já cadastrado.");
+                return;
+            }
             String senha = senha();
             String enderecoDaLoja = enderecoDaLoja();
             String nomeDaLoja = nomeDaLoja();
 
-            interProprietarioController.verificacaoDeCadastroExiste(cpf,nomeDaLoja);
+                // Delega a regra de negócio e persistência ao controller
+                interProprietarioController.cadastraProprietario(cpf,enderecoDaLoja,nomeDaLoja,nome,senha);
 
-            // Delega a regra de negócio e persistência ao controller
-            interProprietarioController.cadastraProprietario(cpf,enderecoDaLoja,nomeDaLoja,nome,senha);
-
-            // Confirma o cadastro apenas se nenhuma exceção for lançada acima
-            System.out.println("\nProprietário cadastrado com sucesso.");
-            System.out.println();
+                // Confirma o cadastro apenas se nenhuma exceção for lançada acima
+                System.out.println("\nProprietário cadastrado com sucesso.");
+                System.out.println();
 
         } catch (RuntimeException e) {
             // Exibe a mensagem de erro caso ocorra falha/exceção durante o cadastro

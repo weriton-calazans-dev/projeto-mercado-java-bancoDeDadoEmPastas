@@ -1,12 +1,18 @@
 package mercado.dao;
 
 import mercado.interfaces.InterGerenciadorDeDadosDAO;
+import mercado.interfaces.proprietario.InterProprietarioDAO;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 // Implementa as operações de sistema de arquivos e escrita em CSV usando java.nio.file
 public class GerenciadorDeDadosDAO implements InterGerenciadorDeDadosDAO {
@@ -71,12 +77,19 @@ public class GerenciadorDeDadosDAO implements InterGerenciadorDeDadosDAO {
                     caminho,
                     linhaDaEscrita,
                     StandardCharsets.UTF_8,
-                    StandardOpenOption.APPEND,
-                    StandardOpenOption.CREATE);
+                    StandardOpenOption.APPEND,//Adiciona o texto ao final.
+                    StandardOpenOption.CREATE);//Cria o arquivo se não existir.
             return true;
         } catch (IOException e) {
             throw new RuntimeException("Erro ao escrever arquivo. ");
         }
     }
+
+    /*
+    // listar todos os produtos
+
+    // atualizar produtos
+
+    // deletar produtos*/
 
 }

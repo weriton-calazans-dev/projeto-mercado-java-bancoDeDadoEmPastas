@@ -41,7 +41,7 @@ public class ProprietarioDAO implements InterProprietarioDAO {
            // Escreve o cabeçalho no CSV geral de proprietários apenas se o arquivo ainda não existir
             gerenciadorDeDadosDAO.escritaDaPrimeiraLinha(
                    gerenciadorDeDadosDAO.verificadorCaminhoNaoExiste(caminhoArquivoProprietarios),
-                   "Nome;CPF;Nome da Loja;Endereço da Loja;Senha" + System.lineSeparator(),
+                   "Nome;CPF;Senha;Endereço da Loja;Nome da Loja" + System.lineSeparator(),
                    caminhoArquivoProprietarios
             );
 
@@ -70,9 +70,9 @@ public class ProprietarioDAO implements InterProprietarioDAO {
            String linhaProprietario = String.join(";",
                    proprietario.getNomeProprietario(),
                    String.valueOf(proprietario.getCpf()),
-                   proprietario.getNomeDaLoja(),
+                   Codificador.codificaSenha(String.valueOf(proprietario.getSenha())),
                    proprietario.getEnderecoDaLoja(),
-                   Codificador.codificaSenha(String.valueOf(proprietario.getSenha()))
+                   proprietario.getNomeDaLoja()
            ) + System.lineSeparator();
 
            // Grava a linha no CSV de proprietários

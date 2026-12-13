@@ -1,5 +1,6 @@
 package mercado.controller;
 
+import mercado.fabrica.FabricaObj;
 import mercado.interfaces.InterGerenciadorDeDadosDAO;
 import mercado.interfaces.proprietario.InterProprietarioDAO;
 import mercado.interfaces.proprietario.InterProprietarioController;
@@ -7,9 +8,11 @@ import mercado.model.entities.Proprietario;
 import mercado.util.CaminhosDados;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.List;
+import java.util.*;
+import java.util.stream.Stream;
 
 // Implementa as operações de controle do proprietário, mediando a view e a camada de persistência (DAO)
 public class ProprietarioController implements InterProprietarioController {
@@ -30,15 +33,11 @@ public class ProprietarioController implements InterProprietarioController {
 
     // Instancia a entidade Proprietario e delega a persistência ao DAO
     @Override
-   public void cadastraProprietario(String cpf,String enderecoDaLoja,String nomeDaLoja,String nome,String senha){
+   public void cadastraProprietario(String nome,String cpf,String senha,String enderecoDaLoja,String nomeDaLoja){
        try {
 
-
-           // Cria a entidade de domínio com os dados recebidos da view
-           Proprietario proprietario = new Proprietario(cpf,enderecoDaLoja,nomeDaLoja,nome,senha);
-
            // Envia a entidade para ser salva na camada de dados
-           interProprietarioDAO.cadastraProprietario(proprietario);
+           interProprietarioDAO.cadastraProprietario( FabricaObj.proprietarioObj(nome ,cpf ,senha ,enderecoDaLoja ,nomeDaLoja));
 
        } catch (RuntimeException e) {
            // Relança uma nova RuntimeException mantendo a mensagem original
@@ -47,28 +46,25 @@ public class ProprietarioController implements InterProprietarioController {
    }
 
     @Override
-    public boolean verificacaoDeCadastroExiste(String buscar) {
-       Path caminho = CaminhosDados.caminho.resolve(CaminhosDados.arquivoCadastroProprietariosCsv);
-        boolean temCadastro = false;
-        try {
-            if (interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)) {
-                List<String> linhas = Files.readAllLines(caminho);
-                for (int i = 0; i < linhas.size(); i++) {
-                        String[] colunas = linhas.get(i).split(";");
-                        for (String coluna: colunas){
-                           temCadastro = coluna.equals(buscar);
-                           if (temCadastro == true){
-                               return true;
-                           }
-                        }
-                }
+    public boolean verificacaoDeCadastroExiste(Proprietario proprietario) {
+        Path caminho = CaminhosDados.caminho.resolve(CaminhosDados.arquivoCadastroProprietariosCsv);
+        if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
+            try (Stream<String> linhas = Files.lines(caminho, StandardCharsets.UTF_8)){
+                return
+                        linhas.skip(1)
+                                .filter(linha -> !linha.isBlank())
+                                .map(linha -> linha.split(";"))
+                                .filter(linha -> linha.length > 0)
+                                .map(linha -> FabricaObj.proprietarioObj(linha[0],linha[1],linha[2],linha[3],linha[4]))
+                                .anyMatch(p -> p.equals(proprietario));
 
+
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
-
-        } catch (IOException e) {
-            throw new RuntimeException(e);
         }
-        return temCadastro;
+
+          return false;
     }
 
     // Método reservado para o fluxo de acesso ao mercado (ainda não implementado)

@@ -9,8 +9,8 @@ import mercado.view.PrimeiroMenu;
 
 public class FabricaObj {
 
-    public static Proprietario proprietarioObj(String nomeProprietario, String cpf, String senha, String enderecoDaLoja, String nomeDaLoja){
-        Proprietario proprietarioObj = new Proprietario(nomeProprietario ,cpf ,senha ,enderecoDaLoja ,nomeDaLoja);
+    public static Proprietario proprietarioObj(Integer id, String nomeProprietario, String cpf, String senha, String enderecoDaLoja, String nomeDaLoja){
+        Proprietario proprietarioObj = new Proprietario(id, nomeProprietario, cpf, senha, enderecoDaLoja, nomeDaLoja);
         return proprietarioObj;
     }
     public static PrimeiroMenu criarPrimeiroMenu() {

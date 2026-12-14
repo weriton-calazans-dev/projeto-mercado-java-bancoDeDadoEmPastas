@@ -85,11 +85,10 @@ public class GerenciadorDeDadosDAO implements InterGerenciadorDeDadosDAO {
         }
     }
 
-    /*
     // listar todos os produtos
 
     // atualizar produtos
 
-    // deletar produtos*/
+    // deletar produtos
 
 }

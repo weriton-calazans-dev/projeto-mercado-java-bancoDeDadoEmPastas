@@ -7,10 +7,11 @@ public interface InterProprietarioController {
 
     // Em interfaces Java, métodos sem corpo são implicitamente 'public' e 'abstract'.
     // Cadastra um novo proprietário e sua loja com os dados informados pela view
-    void cadastraProprietario(String cpf,String enderecoDaLoja,String nomeDaLoja,String nome,String senha);
+    void cadastraProprietario(Integer id, String cpf,String enderecoDaLoja,String nomeDaLoja,String nome,String senha);
 
     boolean verificacaoDeCadastroExiste(Proprietario proprietario);
 
     // Inicia ou processa o fluxo de acesso a um mercado já cadastrado
     void acessarMercado();
+
 }

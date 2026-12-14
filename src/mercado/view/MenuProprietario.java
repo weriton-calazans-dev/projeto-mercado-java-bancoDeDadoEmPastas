@@ -16,7 +16,6 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
 
     // Construtor que recebe e injeta o controller do proprietário
     public MenuProprietario(InterProprietarioController interProprietarioController){
-
         this.interProprietarioController = interProprietarioController;
     }
 
@@ -38,6 +37,7 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
             System.out.println();
 
             // Lê e valida cada campo usando os métodos default herdados de InterLeituraScanner
+            Integer id = null;
             String nome= leituraNome();
             String cpf = leituraCpf();
             String senha = senha();
@@ -45,12 +45,12 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
             String nomeDaLoja = nomeDaLoja();
 
             // Delega a regra de negócio e persistência ao controller
-            if (interProprietarioController.verificacaoDeCadastroExiste(FabricaObj.proprietarioObj(nome,cpf,senha,enderecoDaLoja,nomeDaLoja))){
+            if (interProprietarioController.verificacaoDeCadastroExiste(FabricaObj.proprietarioObj(id, nome, cpf, senha, enderecoDaLoja, nomeDaLoja))){
                 System.out.println("Proprietário já cadastrado.");
                 return;
             }
 
-            interProprietarioController.cadastraProprietario(nome,cpf,senha,enderecoDaLoja,nomeDaLoja);
+            interProprietarioController.cadastraProprietario(id, nome, cpf, senha, enderecoDaLoja, nomeDaLoja);
 
             // Confirma o cadastro apenas se nenhuma exceção for lançada acima
             System.out.println("\nProprietário cadastrado com sucesso.");

@@ -33,11 +33,34 @@ public class ProprietarioController implements InterProprietarioController {
 
     // Instancia a entidade Proprietario e delega a persistência ao DAO
     @Override
-   public void cadastraProprietario(String nome,String cpf,String senha,String enderecoDaLoja,String nomeDaLoja){
+   public void cadastraProprietario(Integer id, String nome,String cpf,String senha,String enderecoDaLoja,String nomeDaLoja){
        try {
+           Path caminho = CaminhosDados.caminho.resolve(CaminhosDados.arquivoCadastroProprietariosCsv);
+           if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
 
-           // Envia a entidade para ser salva na camada de dados
-           interProprietarioDAO.cadastraProprietario( FabricaObj.proprietarioObj(nome ,cpf ,senha ,enderecoDaLoja ,nomeDaLoja));
+               try(Stream<String> linhas = Files.lines(caminho,StandardCharsets.UTF_8)){
+
+                   List<Proprietario> listProprietario = linhas.skip(1)
+                           .filter(linha -> !linha.isBlank())
+                           .map(linha -> linha.split(";"))
+                           .filter(linha -> linha.length > 0)
+                           .map(linha -> FabricaObj.proprietarioObj(Integer.valueOf(linha[0]),linha[1],linha[2],linha[3],linha[4],linha[5]))
+                           .toList();
+                   Integer numeroIdNovo = listProprietario.stream()
+                           .reduce((n1,n2) -> n2)
+                           .map(Proprietario::getId)
+                           .orElse(0) + 1;
+
+                   // Envia a entidade para ser salva na camada de dados
+                   interProprietarioDAO.cadastraProprietario( FabricaObj.proprietarioObj(numeroIdNovo, nome ,cpf ,senha ,enderecoDaLoja ,nomeDaLoja));
+
+               }
+               catch (IOException e){
+                   e.getMessage();
+               }
+           } else {
+               interProprietarioDAO.cadastraProprietario( FabricaObj.proprietarioObj(1, nome ,cpf ,senha ,enderecoDaLoja ,nomeDaLoja));
+           }
 
        } catch (RuntimeException e) {
            // Relança uma nova RuntimeException mantendo a mensagem original
@@ -47,17 +70,19 @@ public class ProprietarioController implements InterProprietarioController {
 
     @Override
     public boolean verificacaoDeCadastroExiste(Proprietario proprietario) {
-        Path caminho = CaminhosDados.caminho.resolve(CaminhosDados.arquivoCadastroProprietariosCsv);
-        if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
-            try (Stream<String> linhas = Files.lines(caminho, StandardCharsets.UTF_8)){
-                return
-                        linhas.skip(1)
-                                .filter(linha -> !linha.isBlank())
-                                .map(linha -> linha.split(";"))
-                                .filter(linha -> linha.length > 0)
-                                .map(linha -> FabricaObj.proprietarioObj(linha[0],linha[1],linha[2],linha[3],linha[4]))
-                                .anyMatch(p -> p.equals(proprietario));
 
+        Path caminho = CaminhosDados.caminho.resolve(CaminhosDados.arquivoCadastroProprietariosCsv);
+
+        if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
+
+            try (Stream<String> linhas = Files.lines(caminho, StandardCharsets.UTF_8)){
+
+                return linhas.skip(1)
+                            .filter(linha -> !linha.isBlank())
+                            .map(linha -> linha.split(";"))
+                            .filter(linha -> linha.length > 0)
+                            .map(linha -> FabricaObj.proprietarioObj(Integer.valueOf(linha[0]),linha[1],linha[2],linha[3],linha[4],linha[5]))
+                            .anyMatch(linha ->linhas.equals(proprietario));
 
             } catch (IOException e) {
                 throw new RuntimeException(e);

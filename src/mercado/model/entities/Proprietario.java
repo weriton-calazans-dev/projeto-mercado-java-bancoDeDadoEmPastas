@@ -6,6 +6,7 @@ import java.util.Objects;
 public class Proprietario {
 
     // Atributos encapsulados (privados) do proprietário e do estabelecimento
+    private Integer id = null;
     private String nomeProprietario;
     private String cpf;
     private String senha;
@@ -17,12 +18,13 @@ public class Proprietario {
     }
 
     // Construtor completo para inicializar a entidade com todos os dados
-    public Proprietario(String nomeProprietario, String cpf, String senha, String enderecoDaLoja, String nomeDaLoja) {
+    public Proprietario(Integer id ,String nomeProprietario, String cpf, String senha, String enderecoDaLoja, String nomeDaLoja) {
+        this.id = id;
+        this.nomeProprietario = nomeProprietario;
         this.cpf = cpf;
+        this.senha = senha;
         this.enderecoDaLoja = enderecoDaLoja;
         this.nomeDaLoja = nomeDaLoja;
-        this.nomeProprietario = nomeProprietario;
-        this.senha = senha;
     }
 
     // Retorna o endereço da loja
@@ -70,23 +72,24 @@ public class Proprietario {
         this.senha = senha;
     }
 
+    public Integer getId(){
+        return id;
+    }
+
     // Compara dois objetos Proprietario por igualdade de conteúdo (todos os atributos)
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Proprietario that = (Proprietario) o;
-        return Objects.equals(getNomeProprietario(), that.getNomeProprietario()) && Objects.equals(getCpf(), that.getCpf()) && Objects.equals(getNomeDaLoja(), that.getNomeDaLoja());
+        return Objects.equals(getId(), that.getId()) && Objects.equals(getNomeProprietario(), that.getNomeProprietario()) && Objects.equals(getCpf(), that.getCpf()) && Objects.equals(getEnderecoDaLoja(), that.getEnderecoDaLoja()) && Objects.equals(getNomeDaLoja(), that.getNomeDaLoja());
     }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(getNomeProprietario(), getCpf(), getNomeDaLoja());
-    }
-
 
     // Gera o código hash coerente com o método equals para uso em coleções (Set, Map)
-
+    @Override
+    public int hashCode() {
+        return Objects.hash(getId(), getNomeProprietario(), getCpf(), getEnderecoDaLoja(), getNomeDaLoja());
+    }
 
     // Monta e retorna uma representação textual formatada da entidade usando StringBuilder
     @Override

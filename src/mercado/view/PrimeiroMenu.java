@@ -5,20 +5,22 @@ import mercado.interfaces.proprietario.InterMenuProprietario;
 // Classe de menu inicial que implementa InterLeituraScanner para herdar métodos padrão de leitura do console
 public class PrimeiroMenu implements InterLeituraScanner {
 
-    // Dependência para o menu específico do proprietário (atenção ao nome do campo: "interMeuProprietario")
-    private InterMenuProprietario interMeuProprietario;
+    // Dependência para o menu específico do proprietário (atenção ao nome do campo: "interMenuProprietario")
+    private InterMenuProprietario interMenuProprietario;
 
     // Construtor padrão sem argumentos
     public PrimeiroMenu(){
     }
 
     // Construtor com injeção da dependência do menu do proprietário
-    public PrimeiroMenu(InterMenuProprietario interMeuProprietario){
-        this.interMeuProprietario = interMeuProprietario;
+    public PrimeiroMenu(InterMenuProprietario interMenuProprietario){
+        this.interMenuProprietario = interMenuProprietario;
     }
 
     // Retorna o texto formatado do menu inicial usando Text Block (Java 15+)
     public String primeiroMenu(){
+
+        // escrita com a formatação Text Blocks
         return  """
                    ---------------Bem Vindo----------------
                    -------------Mercado Java---------------
@@ -39,14 +41,14 @@ public class PrimeiroMenu implements InterLeituraScanner {
         if(opcaoUsuario.equals("1")){
 
             // Exibe/abre o menu do proprietário
-            interMeuProprietario.proprietarioMenu();
+            interMenuProprietario.proprietarioMenu();
 
             // Lê a próxima escolha do usuário após abrir o menu do proprietário
             String opcao = escolhaUsuario();
 
             // Se escolher "1", inicia o fluxo de cadastro de proprietário
             if(opcao.equals("1")){
-               interMeuProprietario.cadastraProprietario();
+               interMenuProprietario.cadastraProprietario();
             }
 
         }

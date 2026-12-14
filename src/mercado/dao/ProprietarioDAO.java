@@ -5,7 +5,6 @@ import mercado.interfaces.proprietario.InterProprietarioDAO;
 import mercado.model.entities.Proprietario;
 import mercado.util.CaminhosDados;
 import mercado.util.Codificador;
-
 import java.nio.file.Path;
 
 // Implementa a persistência de dados do proprietário e a estrutura inicial de pastas/arquivos CSV
@@ -41,7 +40,7 @@ public class ProprietarioDAO implements InterProprietarioDAO {
            // Escreve o cabeçalho no CSV geral de proprietários apenas se o arquivo ainda não existir
             gerenciadorDeDadosDAO.escritaDaPrimeiraLinha(
                    gerenciadorDeDadosDAO.verificadorCaminhoNaoExiste(caminhoArquivoProprietarios),
-                   "Nome;CPF;Senha;Endereço da Loja;Nome da Loja" + System.lineSeparator(),
+                   "id;Nome;CPF;Senha;Endereço da Loja;Nome da Loja" + System.lineSeparator(),
                    caminhoArquivoProprietarios
             );
 
@@ -68,8 +67,9 @@ public class ProprietarioDAO implements InterProprietarioDAO {
 
            // Monta a linha delimitada por ponto e vírgula (;) com os dados do proprietário
            String linhaProprietario = String.join(";",
+                   String.valueOf(proprietario.getId()),
                    proprietario.getNomeProprietario(),
-                   String.valueOf(proprietario.getCpf()),
+                   proprietario.getCpf(),
                    Codificador.codificaSenha(String.valueOf(proprietario.getSenha())),
                    proprietario.getEnderecoDaLoja(),
                    proprietario.getNomeDaLoja()

@@ -1,1 +1,3 @@
-Data de Validade;Código De Barra;Nome do Produto;Preço De Venda;Quantidade Pacotes Entrada;Preço Da Compra
+Data de Validade;Código De Barra;Nome do Produto;Preço De Venda;Quantidade Pacotes Entrada;Preço Da Compra;Categoria
+2020-01-10;12343465;farinha;2.99;ALIMENTOS;50;1.50
+1990-01-30;1234;fuba;1.90;100;1.00;ALIMENTOS

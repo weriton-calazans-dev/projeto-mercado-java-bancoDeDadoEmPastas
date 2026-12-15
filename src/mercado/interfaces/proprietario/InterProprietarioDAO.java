@@ -18,4 +18,6 @@ public interface InterProprietarioDAO {
 
     // Executa ou prepara a consulta/acesso aos dados de um mercado já cadastrado
     Optional<Proprietario> acessarMercado(String cpf, String senha);
+
+    void adicionarProduto(String linhaProdutoCsv,Optional<Proprietario> proprietario);
 }

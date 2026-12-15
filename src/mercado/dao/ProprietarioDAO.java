@@ -13,6 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 // Implementa a persistência de dados do proprietário e a estrutura inicial de pastas/arquivos CSV
@@ -62,7 +63,7 @@ public class ProprietarioDAO implements InterProprietarioDAO {
            // Escreve o cabeçalho do CSV de produtos da loja
            interGerenciadorDeDadosDAO.escritaDaPrimeiraLinha(
                    interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminhoPastaProprietario.resolve(CaminhosDados.arquivoProduto)),
-                   "Data de Validade;Código De Barra;Nome do Produto;Preço De Venda;Quantidade Pacotes Entrada;Preço Da Compra" + System.lineSeparator(),
+                   "Data de Validade;Código De Barra;Nome do Produto;Preço De Venda;Quantidade Pacotes Entrada;Preço Da Compra;Categoria" + System.lineSeparator(),
                    caminhoPastaProprietario.resolve(CaminhosDados.arquivoProduto)
            );
 
@@ -180,5 +181,31 @@ public class ProprietarioDAO implements InterProprietarioDAO {
         }
 
         return null;
+    }
+
+    public void adicionarProdutoExistente(){
+        Path caminho = CaminhosDados.caminho.resolve(CaminhosDados.arquivoProduto);
+        if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
+            try {
+
+
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+    public void adicionarProduto(String linhaProdutoCsv,Optional<Proprietario> proprietario){
+        String idProprietario = String.valueOf(proprietario.get().getId());
+        String nomeProprietario = proprietario.get().getNomeProprietario();
+
+        Path caminho = CaminhosDados.caminho.resolve(idProprietario + "_" + nomeProprietario).resolve(CaminhosDados.arquivoProduto);
+        if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
+            try {
+                interGerenciadorDeDadosDAO.escreverArquivoCsv(linhaProdutoCsv,caminho);
+
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 }

@@ -1,5 +1,9 @@
 package mercado.interfaces.proprietario;
 
+import mercado.model.entities.Proprietario;
+
+import java.util.Optional;
+
 // Contrato que define as operações de interface/fluxo disponíveis para o menu do proprietário
 public interface InterMenuProprietario {
 
@@ -11,4 +15,6 @@ public interface InterMenuProprietario {
     void cadastraProprietario();
 
     void acessarMercado();
+
+    void menuDeAcesso(Optional<Proprietario> proprietario);
 }

@@ -2,6 +2,8 @@ package mercado.dao;
 
 import mercado.interfaces.InterGerenciadorDeDadosDAO;
 import mercado.interfaces.proprietario.InterProprietarioDAO;
+import mercado.model.entities.EntradaDeMercadoria;
+import mercado.model.entities.Produto;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -84,7 +86,18 @@ public class GerenciadorDeDadosDAO implements InterGerenciadorDeDadosDAO {
             throw new RuntimeException("Erro ao escrever arquivo. ");
         }
     }
-
+    //montar linha do produto para csv
+    public String montarLinhaProduto(EntradaDeMercadoria produto){
+        return String.join(";",
+                String.valueOf(produto.getProduto().getDataValidade()),
+                String.valueOf(produto.getProduto().getCodigoDeBarra()),
+                produto.getProduto().getNomeProduto(),
+                String.valueOf(produto.getProduto().getPrecoDeVenda()),
+                String.valueOf(produto.getQuantidadePacotesEntrada()),
+                String.valueOf(produto.getPrecoDaCompra()),
+                String.valueOf(produto.getProduto().getCategoriaDoProduto()))
+                + System.lineSeparator();
+    }
     // listar todos os produtos
 
     // atualizar produtos

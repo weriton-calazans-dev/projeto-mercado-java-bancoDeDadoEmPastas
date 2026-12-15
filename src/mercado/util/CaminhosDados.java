@@ -1,5 +1,7 @@
 package mercado.util;
 
+import mercado.model.entities.Proprietario;
+
 import java.nio.file.Path;
 
 // Classe utilitária que centraliza os caminhos base e nomes de arquivos CSV usados na persistência
@@ -19,4 +21,6 @@ public class CaminhosDados {
 
     // Nome/caminho relativo do arquivo CSV de vendas
     public final static Path arquivoVendasCsv = Path.of("Vendas.csv");
+
+    public final static Path ar = Path.of("ProdutoPronto.csv");
 }

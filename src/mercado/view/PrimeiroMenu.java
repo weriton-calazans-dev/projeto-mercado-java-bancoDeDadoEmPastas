@@ -26,6 +26,7 @@ public class PrimeiroMenu implements InterLeituraScanner {
                    -------------Mercado Java---------------
                    1-> Proprietário 
                    2-> Cliente
+                   3-> Sair
                    -------Digite o Número Correspondent----
                    ----------------(1 ou 2)----------------\s 
                    """;
@@ -57,6 +58,8 @@ public class PrimeiroMenu implements InterLeituraScanner {
                         interMenuProprietario.acessarMercado();
                     }
 
+                    case "3" -> System.out.println("Obrigado por usar nosso app. ");
+
                     default -> System.out.println("Opção não disponível no menu inicial.");
                 }
             }
@@ -65,6 +68,8 @@ public class PrimeiroMenu implements InterLeituraScanner {
             case "2" -> {
 
             }
+
+            case "3" -> System.out.println("Obrigado por usar nosso app. ");
 
             default -> System.out.println("Opção não disponível no menu inicial.");
 

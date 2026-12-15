@@ -4,8 +4,10 @@ import mercado.fabrica.FabricaObj;
 import mercado.interfaces.proprietario.InterMenuProprietario;
 import mercado.interfaces.proprietario.InterProprietarioController;
 import mercado.model.entities.Proprietario;
+import mercado.model.entities.enumeracao.CategoriaDoProduto;
 
-import java.util.List;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.Optional;
 
 // Classe de visualização responsável pelo menu e fluxo do proprietário no console
@@ -29,6 +31,7 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
                            "-------------Area do Proprietário--------\n" +
                            " 1-> Cadastra um novo mercado\n" +
                            " 2-> Acessar seu mercado\n" +
+                           " 3-> Sair\n" +
                            "---------Digite o Número Correspondent----\n" +
                            "------------------(1 ou 2)----------------\n");
     }
@@ -81,7 +84,54 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
             proprietarioExiste
                     .map(Proprietario::getNomeProprietario)
                     .ifPresent(nome -> System.out.println("-----------Bem Vindo Dr. " + nome + "------------"));
+                
+            menuDeAcesso(proprietarioExiste);
 
+        } else{
+            System.out.println("---------Proprietário não existente------------");
+            proprietarioMenu();
+        }
+
+    }
+
+    public void menuDeAcesso(Optional<Proprietario> proprietario){
+        System.out.println("""
+                               ----------Opções do Mercado------------
+                               1-> Cadastra novo produto
+                               2-> Acessar estoque
+                               3-> Quantidade de produto vendido
+                               4-> Sair
+                               0-> Para colocar produtos cadastrado no seu mercado\s
+                               """);
+        String opcao = escolhaUsuario();
+        switch (opcao){
+            case "1" -> {
+                LocalDate dataDeValidade = dataDeValidade();
+                Integer codigoDeBarra = codigoDeBarra();
+                String nomeDoProduto = nomeProduto();
+                BigDecimal precoDeVenda = precoDeVenda();
+                Integer quantidadePacotesEntrada = quantidadePacoteEntrada();
+                BigDecimal precoDaCompra = precoDaCompra();
+                CategoriaDoProduto categoriaDoProduto = CategoriaDoProduto.valueOf(categoriaProduto());
+
+                interProprietarioController.cadastraNovoProduto(FabricaObj.entradaDeMercadoria(
+                        FabricaObj.produto(dataDeValidade,codigoDeBarra,nomeDoProduto,precoDeVenda,categoriaDoProduto),
+                        quantidadePacotesEntrada,precoDaCompra),proprietario);
+
+            }
+            case "2" -> {
+
+            }
+            case "3" -> {
+
+            }
+            case "4" -> {
+
+            }
+            case "0" -> {
+
+            }
+            default -> System.out.println("Opção não disponível no menu inicial.");
         }
     }
 }

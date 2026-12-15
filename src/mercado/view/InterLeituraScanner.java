@@ -1,7 +1,9 @@
 package mercado.view;
 
+import mercado.util.FormataData;
 import mercado.util.ValidacaoUtil;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.Scanner;
 
 // Interface que centraliza métodos padrão de leitura de dados do console via Scanner
@@ -87,7 +89,7 @@ public interface InterLeituraScanner {
     // Lê e retorna o preço de venda como BigDecimal (evita imprecisão de ponto flutuante em valores monetários)
     default BigDecimal precoDeVenda(){
         System.out.println("Digite o preço de venda: ");
-        BigDecimal precoDeVenda = input.nextBigDecimal();
+        BigDecimal precoDeVenda = new BigDecimal(input.nextLine());
         return precoDeVenda;
     }
 
@@ -102,6 +104,7 @@ public interface InterLeituraScanner {
     default BigDecimal precoDaCompra(){
         System.out.println("Digite o valor da compro do produto por pacote: ");
         BigDecimal precoDaCompra = input.nextBigDecimal();
+        input.nextLine();
         return precoDaCompra;
     }
 
@@ -163,6 +166,28 @@ public interface InterLeituraScanner {
         return quantidadeDePacote;
     }
 
+    default LocalDate dataDeValidade(){
+        System.out.println("Digite a data de validade do produto: dd/MM/yyyy ");
+        String dataValidadeStrin = input.nextLine();
+        try {
+            LocalDate dataDeValidade = LocalDate.parse(dataValidadeStrin,FormataData.formatarData);
+            return dataDeValidade;
+        } catch (RuntimeException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+    default String categoriaProduto(){
+        System.out.println("""
+                              Digite a categoria do produto
+                              Ex:
+                              ALIMENTOS
+                              LIMPESA
+                              BEBIDAS
+                              HORTIFRUTI\s  
+                              """);
+        return input.nextLine().toUpperCase();
+    }
     // Fecha o Scanner (atenção: fechar Scanner em System.in também encerra System.in na JVM)
     default void fecharScaner (){
         input.close();

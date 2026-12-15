@@ -1,5 +1,6 @@
 package mercado.interfaces.proprietario;
 
+import mercado.model.entities.EntradaDeMercadoria;
 import mercado.model.entities.Proprietario;
 
 import java.util.Optional;
@@ -15,5 +16,7 @@ public interface InterProprietarioController {
 
     // Inicia ou processa o fluxo de acesso a um mercado já cadastrado
     Optional<Proprietario> acessarMercado(String cpf, String senha);
+
+    void cadastraNovoProduto(EntradaDeMercadoria entradaDeMercadoria,Optional<Proprietario> proprietario);
 
 }

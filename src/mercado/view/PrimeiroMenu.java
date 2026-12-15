@@ -37,26 +37,40 @@ public class PrimeiroMenu implements InterLeituraScanner {
         // Lê a opção digitada no console via método default da interface
         String opcaoUsuario = escolhaUsuario();
 
-        // Fluxo da opção 1 (Proprietário)
-        if(opcaoUsuario.equals("1")){
+        switch (opcaoUsuario) {
+            // Fluxo da opção 1 (Proprietário)
+            case "1" -> {
+                // Exibe/abre o menu do proprietário
+                interMenuProprietario.proprietarioMenu();
 
-            // Exibe/abre o menu do proprietário
-            interMenuProprietario.proprietarioMenu();
+                // Lê a próxima escolha do usuário após abrir o menu do proprietário
+                String opcao = escolhaUsuario();
 
-            // Lê a próxima escolha do usuário após abrir o menu do proprietário
-            String opcao = escolhaUsuario();
+                switch (opcao){
+                    // Se escolher "1", inicia o fluxo de cadastro de proprietário
+                    case "1" -> {
+                        interMenuProprietario.cadastraProprietario();
+                    }
 
-            // Se escolher "1", inicia o fluxo de cadastro de proprietário
-            if(opcao.equals("1")){
-               interMenuProprietario.cadastraProprietario();
+                    // Se escolher "2", inicia o fluxo de acesso do proprietário
+                    case "2" -> {
+                        interMenuProprietario.acessarMercado();
+                    }
+
+                    default -> System.out.println("Opção não disponível no menu inicial.");
+                }
             }
 
+            // Fluxo da opção 2 (Cliente)
+            case "2" -> {
+
+            }
+
+            default -> System.out.println("Opção não disponível no menu inicial.");
+
+
         }
 
-        // Fluxo da opção 2 (Cliente) - ainda não implementado
-        if(opcaoUsuario.equals("2")){
-
-        }
 
     }
 

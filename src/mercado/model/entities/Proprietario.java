@@ -82,13 +82,13 @@ public class Proprietario {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Proprietario that = (Proprietario) o;
-        return Objects.equals(getId(), that.getId()) && Objects.equals(getNomeProprietario(), that.getNomeProprietario()) && Objects.equals(getCpf(), that.getCpf()) && Objects.equals(getEnderecoDaLoja(), that.getEnderecoDaLoja()) && Objects.equals(getNomeDaLoja(), that.getNomeDaLoja());
+        return Objects.equals(getNomeProprietario(), that.getNomeProprietario()) && Objects.equals(getCpf(), that.getCpf()) && Objects.equals(getEnderecoDaLoja(), that.getEnderecoDaLoja()) && Objects.equals(getNomeDaLoja(), that.getNomeDaLoja());
     }
 
     // Gera o código hash coerente com o método equals para uso em coleções (Set, Map)
     @Override
     public int hashCode() {
-        return Objects.hash(getId(), getNomeProprietario(), getCpf(), getEnderecoDaLoja(), getNomeDaLoja());
+        return Objects.hash(getNomeProprietario(), getCpf(), getEnderecoDaLoja(), getNomeDaLoja());
     }
 
     // Monta e retorna uma representação textual formatada da entidade usando StringBuilder

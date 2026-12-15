@@ -29,7 +29,7 @@ public class GerenciadorDeDadosDAO implements InterGerenciadorDeDadosDAO {
         return Files.notExists(caminho);
     }
 
-    // Cria o diretório e eventuais pastas pai inexistentes; retorna true se bem-sucedido
+    // Cria o diretório e eventuais pastas pai inexistente; retorna true se bem-sucedido
     @Override
     public Boolean criarPasta(Path caminho){
         try {

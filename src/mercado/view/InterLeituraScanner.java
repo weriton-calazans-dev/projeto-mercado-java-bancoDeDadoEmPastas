@@ -22,7 +22,7 @@ public interface InterLeituraScanner {
         escolhaUsuario = input.nextLine();
         validar = ValidacaoUtil.validarEntradaUsuario(escolhaUsuario);
         if (!validar){
-            System.out.println("Opção invalida! ");
+            System.out.println("Opção inválida! Digite apenas um número.");
         }
        } while (validar == false);
 
@@ -38,7 +38,7 @@ public interface InterLeituraScanner {
             numeroCpf = input.nextLine();
             validar = ValidacaoUtil.validarCpf(numeroCpf);
             if(!validar){
-                System.out.println("Número do CPF invalido! ");
+                System.out.println("CPF inválido! Verifique o formato e os dígitos.");
             }
         } while (validar == false);
 
@@ -54,7 +54,7 @@ public interface InterLeituraScanner {
             nomePessoa = input.nextLine();
             validar = ValidacaoUtil.validarNome(nomePessoa);
             if(!validar){
-                System.out.println("Nome invalido digite apenas letras! ");
+                System.out.println("Nome inválido! Digite apenas letras e espaços.");
             }
 
         } while (validar == false);
@@ -114,7 +114,7 @@ public interface InterLeituraScanner {
             senha = input.nextLine();
             validar = ValidacaoUtil.validarSenha(senha);
             if (!validar){
-                System.out.println("Senha invalida! ");
+                System.out.println("Senha inválida! Digite ao menos 6 caracteres alfanuméricos.");
             }
         } while (validar == false);
 
@@ -126,12 +126,12 @@ public interface InterLeituraScanner {
         String enderecoDaLoja;
         Boolean validar;
         do {
-            System.out.println("Digite o endereço da loja: ");
-            System.out.println("ex: rua: -------,número: --,bairro: -----,cidade: ------");
+            System.out.println("Digite o endereço da loja:");
+            System.out.println("Ex.: rua: Av. Agamenon Magalhães, número: 1000, bairro: Bela Vista, cidade: Recife");
             enderecoDaLoja = input.nextLine();
             validar = ValidacaoUtil.validarEnderecoDaLoja(enderecoDaLoja);
             if (!validar){
-                System.out.println("Endereço invalido digite com forme o exemplo a cima! ");
+                System.out.println("Endereço inválido! Digite conforme o exemplo acima.");
             }
         } while (validar == false);
 
@@ -147,7 +147,7 @@ public interface InterLeituraScanner {
             nomeDaLoja = input.nextLine();
             validar = ValidacaoUtil.validarNome(nomeDaLoja);
             if(!validar){
-                System.out.println("Nome invalido digite apenas letras! ");
+                System.out.println("Nome da loja inválido! Digite apenas letras e espaços.");
             }
 
         } while (validar == false);

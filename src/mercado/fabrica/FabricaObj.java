@@ -14,10 +14,10 @@ public class FabricaObj {
         return proprietarioObj;
     }
     public static PrimeiroMenu criarPrimeiroMenu() {
-        var gerenciadorDeDados = new GerenciadorDeDadosDAO();
-        var proprietarioDAO = new ProprietarioDAO(gerenciadorDeDados);
-        var proprietarioController = new ProprietarioController(proprietarioDAO,gerenciadorDeDados);
-        var menuProprietario = new MenuProprietario(proprietarioController);
+        GerenciadorDeDadosDAO gerenciadorDeDados = new GerenciadorDeDadosDAO();
+        ProprietarioDAO proprietarioDAO = new ProprietarioDAO(gerenciadorDeDados);
+        ProprietarioController proprietarioController = new ProprietarioController(proprietarioDAO);
+        MenuProprietario menuProprietario = new MenuProprietario(proprietarioController);
 
         return new PrimeiroMenu(menuProprietario);
     }

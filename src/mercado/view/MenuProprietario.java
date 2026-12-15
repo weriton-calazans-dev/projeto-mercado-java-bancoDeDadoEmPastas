@@ -3,6 +3,10 @@ package mercado.view;
 import mercado.fabrica.FabricaObj;
 import mercado.interfaces.proprietario.InterMenuProprietario;
 import mercado.interfaces.proprietario.InterProprietarioController;
+import mercado.model.entities.Proprietario;
+
+import java.util.List;
+import java.util.Optional;
 
 // Classe de visualização responsável pelo menu e fluxo do proprietário no console
 public class MenuProprietario implements InterLeituraScanner, InterMenuProprietario {
@@ -65,5 +69,19 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
     // Método reservado para o fluxo de acesso a um mercado já existente
     public void acessarMercado() {
 
+        System.out.println("-----------Acessar Mercado-------------");
+        System.out.println();
+
+        String cpf = leituraCpf();
+        String senha = senha();
+
+        Optional<Proprietario> proprietarioExiste = interProprietarioController.acessarMercado(cpf,senha);
+
+        if (proprietarioExiste != null){
+            proprietarioExiste
+                    .map(Proprietario::getNomeProprietario)
+                    .ifPresent(nome -> System.out.println("-----------Bem Vindo Dr. " + nome + "------------"));
+
+        }
     }
 }

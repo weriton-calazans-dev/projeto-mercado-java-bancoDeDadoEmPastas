@@ -17,7 +17,7 @@ public class ValidacaoUtil {
 
     // Valida o formato "rua: ..., número: ..., bairro: ..., cidade: ..." com espaços opcionais após ':' e ','
     private static final String regraEnderecoDaLoja =
-            "^rua:\s*[a-zA-ZÀ-ÿ ]+,\s*número:\s*[0-9]+,\s*bairro:\s*[a-zA-ZÀ-ÿ ]+,\s*cidade:\s*[a-zA-ZÀ-ÿ ]+$";
+            "(?i)^rua:\\s*[a-zA-ZÀ-ÿ0-9 .'-]+,\\s*n[uú]mero:\\s*[0-9a-zA-Z/-]+,\\s*bairro:\\s*[a-zA-ZÀ-ÿ0-9 .'-]+,\\s*cidade:\\s*[a-zA-ZÀ-ÿ0-9 .'-]+$";
 
     private static final String regraEntradaUsuario = "^[0-9]{1}$";
 

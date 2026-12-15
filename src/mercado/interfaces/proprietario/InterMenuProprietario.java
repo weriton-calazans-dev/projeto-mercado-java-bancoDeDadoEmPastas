@@ -9,4 +9,6 @@ public interface InterMenuProprietario {
 
     // Inicia o fluxo de cadastro de um novo proprietário
     void cadastraProprietario();
+
+    void acessarMercado();
 }

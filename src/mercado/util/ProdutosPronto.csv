@@ -1,4 +1,3 @@
-Data de Validade;Código de Barra;Nome do Produto;Preço de Venda;Quantidade Pacotes Entrada;Preço da Compra;Categoria
 15/03/2027;7891000100103;Arroz Branco Tipo 1 (5 kg);28.90;50;21.50;Alimentos
 22/04/2027;7891000100110;Feijão Carioca (1 kg);8.49;80;6.10;Alimentos
 10/06/2027;7891000100127;Açúcar Cristal (1 kg);4.79;100;3.40;Alimentos
@@ -20,7 +19,7 @@ Data de Validade;Código de Barra;Nome do Produto;Preço de Venda;Quantidade Pac
 15/06/2028;7891000100288;Detergente Líquido Neutro (500 ml);2.69;120;1.75;Limpeza
 20/08/2028;7891000100295;Sabão em Pó (1,6 kg);19.90;40;14.50;Limpeza
 10/10/2028;7891000100301;Água Sanitária (2 L);6.49;50;4.40;Limpeza
-22/12/2026;7891000100318;Banana Prata (kg);5.99;40;3.80;Hortifruti
+22/12/2026;7891000100318;Cebola Branca (kg);5.99;40;3.80;Hortifruti
 24/12/2026;7891000100325;Tomate Italiano (kg);7.49;35;4.90;Hortifruti
 28/12/2026;7891000100332;Batata Inglesa Lavada (kg);4.89;50;3.10;Hortifruti
 21/12/2026;7891000100349;Alface Crespa (un.);3.29;30;1.80;Hortifruti

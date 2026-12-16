@@ -77,7 +77,7 @@ public class GerenciadorDeDadosDAO implements InterGerenciadorDeDadosDAO {
         try {
             Files.writeString(
                     caminho,
-                    linhaDaEscrita,
+                    linhaDaEscrita + System.lineSeparator(),
                     StandardCharsets.UTF_8,
                     StandardOpenOption.APPEND,//Adiciona o texto ao final.
                     StandardOpenOption.CREATE);//Cria o arquivo se não existir.

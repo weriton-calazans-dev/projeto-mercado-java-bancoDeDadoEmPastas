@@ -43,4 +43,8 @@ public class ProprietarioController implements InterProprietarioController {
    public void cadastraNovoProduto(EntradaDeMercadoria entradaDeMercadoria,Optional<Proprietario> proprietario){
         interProdutoDao.cadastraProduto(entradaDeMercadoria,proprietario);
    }
+
+    public void adicionarProdutoExistente(String nomeDaPasta){
+        interProdutoDao.adicionarProdutoExistente(nomeDaPasta);
+    }
 }

@@ -97,27 +97,18 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
     public void menuDeAcesso(Optional<Proprietario> proprietario){
         System.out.println("""
                                ----------Opções do Mercado------------
-                               1-> Cadastra novo produto
-                               2-> Acessar estoque
-                               3-> Quantidade de produto vendido
-                               4-> Sair
-                               0-> Para colocar produtos cadastrado no seu mercado\s
+                               1-> Cadastra novo produto.
+                               2-> Acessar estoque.
+                               3-> Quantidade de produto vendido.
+                               4-> Sair.
+                               0-> Para colocar produtos cadastrado no seu mercado
+                                   Para teste.  \s
                                """);
         String opcao = escolhaUsuario();
+
         switch (opcao){
             case "1" -> {
-                LocalDate dataDeValidade = dataDeValidade();
-                Integer codigoDeBarra = codigoDeBarra();
-                String nomeDoProduto = nomeProduto();
-                BigDecimal precoDeVenda = precoDeVenda();
-                Integer quantidadePacotesEntrada = quantidadePacoteEntrada();
-                BigDecimal precoDaCompra = precoDaCompra();
-                CategoriaDoProduto categoriaDoProduto = CategoriaDoProduto.valueOf(categoriaProduto());
-
-                interProprietarioController.cadastraNovoProduto(FabricaObj.entradaDeMercadoria(
-                        FabricaObj.produto(dataDeValidade,codigoDeBarra,nomeDoProduto,precoDeVenda,categoriaDoProduto),
-                        quantidadePacotesEntrada,precoDaCompra),proprietario);
-
+                cadastraNovoProduto(proprietario);
             }
             case "2" -> {
 
@@ -129,9 +120,61 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
 
             }
             case "0" -> {
+                String nomeDaPasta = proprietario.get().getId()+"_"+proprietario.get().getNomeProprietario();
+                interProprietarioController.adicionarProdutoExistente(nomeDaPasta);
 
+                System.out.println("""
+                                       ----------Opções do Mercado------------
+                                       1-> Cadastra novo produto
+                                       2-> Acessar estoque
+                                       3-> Quantidade de produto vendido
+                                       4-> Sair
+                                       """);
+                opcao = escolhaUsuario();
+
+                switch (opcao) {
+                    case "1" -> {
+                        cadastraNovoProduto(proprietario);
+                    }
+                    case "2" -> {
+
+                    }
+                    case "3" -> {
+
+                    }
+                    case "4" -> {
+
+                    }
+                    default -> System.out.println("Opção não disponível no menu inicial.");
+                }
             }
             default -> System.out.println("Opção não disponível no menu inicial.");
         }
+    }
+
+    @Override
+    public void cadastraNovoProduto(Optional<Proprietario> proprietario) {
+        LocalDate dataDeValidade = dataDeValidade();
+        Integer codigoDeBarra = codigoDeBarra();
+        String nomeDoProduto = nomeProduto();
+        BigDecimal precoDeVenda = precoDeVenda();
+        Integer quantidadePacotesEntrada = quantidadePacoteEntrada();
+        BigDecimal precoDaCompra = precoDaCompra();
+        CategoriaDoProduto categoriaDoProduto = CategoriaDoProduto.valueOf(categoriaProduto());
+
+        interProprietarioController.cadastraNovoProduto(FabricaObj.entradaDeMercadoria(
+                FabricaObj.produto(dataDeValidade, codigoDeBarra, nomeDoProduto, precoDeVenda, categoriaDoProduto),
+                quantidadePacotesEntrada, precoDaCompra), proprietario);
+
+    }
+
+    @Override
+    public void acessarEstoque() {
+
+    }
+
+    @Override
+    public void quantidadeDeProdutoVendido() {
+
     }
 }

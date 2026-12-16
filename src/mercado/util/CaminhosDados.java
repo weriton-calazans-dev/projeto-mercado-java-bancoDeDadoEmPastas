@@ -17,10 +17,10 @@ public class CaminhosDados {
     public final static Path arquivoClienteCsv = Path.of("Cliente.csv");
 
     // Nome/caminho relativo do arquivo CSV de produtos
-    public final static Path arquivoProduto = Path.of("Produto.csv");
+    public final static Path arquivoProdutoCsv = Path.of("Produto.csv");
 
     // Nome/caminho relativo do arquivo CSV de vendas
     public final static Path arquivoVendasCsv = Path.of("Vendas.csv");
 
-    public final static Path ar = Path.of("ProdutoPronto.csv");
+    public final static Path arquivoProdutoProntoCsv = Path.of("src","mercado", "util","ProdutosPronto.csv");
 }

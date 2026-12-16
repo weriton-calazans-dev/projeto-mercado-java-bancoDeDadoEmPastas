@@ -22,4 +22,8 @@ public class ProdutoDAO implements InterProdutoDao{
 
     }
 
+    public void adicionarProdutoExistente(String nomeDaPasta){
+        interProprietarioDAO.adicionarProdutoExistente(nomeDaPasta);
+    }
+
 }

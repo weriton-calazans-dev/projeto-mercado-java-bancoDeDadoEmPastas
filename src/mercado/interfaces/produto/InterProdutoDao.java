@@ -7,4 +7,6 @@ import java.util.Optional;
 
 public interface InterProdutoDao {
     void cadastraProduto(EntradaDeMercadoria entradaDeMercadoria, Optional<Proprietario> proprietario);
+
+    void adicionarProdutoExistente(String nomeDaPasta);
 }

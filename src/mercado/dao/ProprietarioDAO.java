@@ -43,7 +43,7 @@ public class ProprietarioDAO implements InterProprietarioDAO {
                 interGerenciadorDeDadosDAO.criarPasta(caminhoPastaProprietario);
                 interGerenciadorDeDadosDAO.criarArquivoCsv(caminhoPastaProprietario.resolve(CaminhosDados.arquivoClienteCsv));
                 interGerenciadorDeDadosDAO.criarArquivoCsv(caminhoPastaProprietario.resolve(CaminhosDados.arquivoVendasCsv));
-                interGerenciadorDeDadosDAO.criarArquivoCsv(caminhoPastaProprietario.resolve(CaminhosDados.arquivoProduto));
+                interGerenciadorDeDadosDAO.criarArquivoCsv(caminhoPastaProprietario.resolve(CaminhosDados.arquivoProdutoCsv));
             }
 
            // Escreve o cabeçalho no CSV geral de proprietários apenas se o arquivo ainda não existir
@@ -62,9 +62,9 @@ public class ProprietarioDAO implements InterProprietarioDAO {
 
            // Escreve o cabeçalho do CSV de produtos da loja
            interGerenciadorDeDadosDAO.escritaDaPrimeiraLinha(
-                   interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminhoPastaProprietario.resolve(CaminhosDados.arquivoProduto)),
+                   interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminhoPastaProprietario.resolve(CaminhosDados.arquivoProdutoCsv)),
                    "Data de Validade;Código De Barra;Nome do Produto;Preço De Venda;Quantidade Pacotes Entrada;Preço Da Compra;Categoria" + System.lineSeparator(),
-                   caminhoPastaProprietario.resolve(CaminhosDados.arquivoProduto)
+                   caminhoPastaProprietario.resolve(CaminhosDados.arquivoProdutoCsv)
            );
 
            // Escreve o cabeçalho do CSV de vendas da loja
@@ -183,22 +183,32 @@ public class ProprietarioDAO implements InterProprietarioDAO {
         return null;
     }
 
-    public void adicionarProdutoExistente(){
-        Path caminho = CaminhosDados.caminho.resolve(CaminhosDados.arquivoProduto);
+    public void adicionarProdutoExistente(String nomeDaPasta){
+        Path caminho = CaminhosDados.arquivoProdutoProntoCsv;
+
         if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
-            try {
+
+            if (interGerenciadorDeDadosDAO.verificadorCaminhoExiste(
+                    CaminhosDados.caminho.resolve(nomeDaPasta).resolve(CaminhosDados.arquivoProdutoCsv))) {
+
+                try (Stream<String> linhas = Files.lines(CaminhosDados.arquivoProdutoProntoCsv,StandardCharsets.UTF_8)) {
+                     linhas.forEach(linha -> interGerenciadorDeDadosDAO.escreverArquivoCsv(linha,
+                            CaminhosDados.caminho.resolve(nomeDaPasta).resolve(CaminhosDados.arquivoProdutoCsv)));
 
 
-            } catch (Exception e) {
-                throw new RuntimeException(e);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
             }
         }
     }
+
     public void adicionarProduto(String linhaProdutoCsv,Optional<Proprietario> proprietario){
+
         String idProprietario = String.valueOf(proprietario.get().getId());
         String nomeProprietario = proprietario.get().getNomeProprietario();
 
-        Path caminho = CaminhosDados.caminho.resolve(idProprietario + "_" + nomeProprietario).resolve(CaminhosDados.arquivoProduto);
+        Path caminho = CaminhosDados.caminho.resolve(idProprietario + "_" + nomeProprietario).resolve(CaminhosDados.arquivoProdutoCsv);
         if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
             try {
                 interGerenciadorDeDadosDAO.escreverArquivoCsv(linhaProdutoCsv,caminho);

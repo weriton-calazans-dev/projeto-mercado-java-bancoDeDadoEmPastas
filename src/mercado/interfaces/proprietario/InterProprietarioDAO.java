@@ -20,4 +20,6 @@ public interface InterProprietarioDAO {
     Optional<Proprietario> acessarMercado(String cpf, String senha);
 
     void adicionarProduto(String linhaProdutoCsv,Optional<Proprietario> proprietario);
+
+    void adicionarProdutoExistente(String nomeDaPasta);
 }

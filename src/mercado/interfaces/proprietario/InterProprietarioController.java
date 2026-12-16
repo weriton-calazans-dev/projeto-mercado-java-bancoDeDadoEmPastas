@@ -19,4 +19,6 @@ public interface InterProprietarioController {
 
     void cadastraNovoProduto(EntradaDeMercadoria entradaDeMercadoria,Optional<Proprietario> proprietario);
 
+    void adicionarProdutoExistente(String nomeDaPasta);
+
 }

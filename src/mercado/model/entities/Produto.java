@@ -11,7 +11,7 @@ import static mercado.util.FormataData.formatarData;
 public class Produto {
     private String nomeProduto;
     private LocalDate dataValidade;
-    private Integer codigoDeBarra;
+    private Long codigoDeBarra;
     private BigDecimal precoDeVenda;
     private CategoriaDoProduto categoriaDoProduto;
 
@@ -19,7 +19,7 @@ public class Produto {
     public Produto() {
     }
 
-    public Produto(LocalDate dataValidade, Integer codigoDeBarra, String nomeProduto,BigDecimal precoDeVenda,CategoriaDoProduto categoriaDoProduto) {
+    public Produto(LocalDate dataValidade, Long codigoDeBarra, String nomeProduto,BigDecimal precoDeVenda,CategoriaDoProduto categoriaDoProduto) {
         this.dataValidade = dataValidade;
         this.codigoDeBarra = codigoDeBarra;
         this.nomeProduto = nomeProduto;
@@ -35,11 +35,7 @@ public class Produto {
         return precoDeVenda;
     }
 
-    public void setPrecoDeVenda(BigDecimal precoDeVenda) {
-        this.precoDeVenda = precoDeVenda;
-    }
-
-    public Integer getCodigoDeBarra() {
+    public Long getCodigoDeBarra() {
         return codigoDeBarra;
     }
 

@@ -5,9 +5,11 @@ import mercado.interfaces.proprietario.InterMenuProprietario;
 import mercado.interfaces.proprietario.InterProprietarioController;
 import mercado.model.entities.Proprietario;
 import mercado.model.entities.enumeracao.CategoriaDoProduto;
+import mercado.util.FormataData;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 // Classe de visualização responsável pelo menu e fluxo do proprietário no console
@@ -62,6 +64,7 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
             // Confirma o cadastro apenas se nenhuma exceção for lançada acima
             System.out.println("\nProprietário cadastrado com sucesso.");
             System.out.println();
+            acessarMercado();
 
         } catch (RuntimeException e) {
             // Exibe a mensagem de erro caso ocorra falha/exceção durante o cadastro
@@ -111,6 +114,7 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
                 cadastraNovoProduto(proprietario);
             }
             case "2" -> {
+                acessarEstoque(proprietario);
 
             }
             case "3" -> {
@@ -120,8 +124,11 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
 
             }
             case "0" -> {
+
                 String nomeDaPasta = proprietario.get().getId()+"_"+proprietario.get().getNomeProprietario();
                 interProprietarioController.adicionarProdutoExistente(nomeDaPasta);
+
+                System.out.println("Produtos para teste colocado com sucesso. ");
 
                 System.out.println("""
                                        ----------Opções do Mercado------------
@@ -137,7 +144,7 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
                         cadastraNovoProduto(proprietario);
                     }
                     case "2" -> {
-
+                        acessarEstoque(proprietario);
                     }
                     case "3" -> {
 
@@ -155,7 +162,7 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
     @Override
     public void cadastraNovoProduto(Optional<Proprietario> proprietario) {
         LocalDate dataDeValidade = dataDeValidade();
-        Integer codigoDeBarra = codigoDeBarra();
+        Long codigoDeBarra = codigoDeBarra();
         String nomeDoProduto = nomeProduto();
         BigDecimal precoDeVenda = precoDeVenda();
         Integer quantidadePacotesEntrada = quantidadePacoteEntrada();
@@ -166,10 +173,21 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
                 FabricaObj.produto(dataDeValidade, codigoDeBarra, nomeDoProduto, precoDeVenda, categoriaDoProduto),
                 quantidadePacotesEntrada, precoDaCompra), proprietario);
 
+        System.out.println("Produto cadastrado com sucesso. ");
+
     }
 
     @Override
-    public void acessarEstoque() {
+    public void acessarEstoque(Optional<Proprietario> proprietario) {
+        String nomeDaPasta = proprietario.get().getId()+"_"+proprietario.get().getNomeProprietario();
+
+        List list = interProprietarioController.acessarEstoque(nomeDaPasta, 1);
+        System.out.println("-------------------------------Produtos do Estoque------------------------------");
+        System.out.println();
+        System.out.println(" Nome do produto / Data de Validade / Código de Barra / Valor de Venda / Categoria / Quantedade no Estoque / Preço de Compra / ");
+        System.out.println();
+        list.stream().forEach(System.out::println);
+
 
     }
 

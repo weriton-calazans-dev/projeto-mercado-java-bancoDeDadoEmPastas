@@ -26,20 +26,23 @@ public class EntradaDeMercadoria {
         return produto;
     }
 
-    public void setProduto(Produto produto) {
-        this.produto = produto;
-    }
-
     public Integer getQuantidadePacotesEntrada() {
         return quantidadePacotesEntrada;
     }
 
+
     @Override
     public String toString() {
-        return "EntradaDeMercadoria{" +
-                "precoDaCompra=" + precoDaCompra +
-                ", produto=" + produto +
-                ", quantidadePacotesEntrada=" + quantidadePacotesEntrada +
-                '}';
+        StringBuilder sb = new StringBuilder();
+
+        sb.append(getProduto().getNomeProduto()).append(" / ");
+        sb.append(getProduto().getDataValidade()).append(" / ");
+        sb.append(getProduto().getCodigoDeBarra()).append(" / ");
+        sb.append(getProduto().getPrecoDeVenda()).append(" / ");
+        sb.append(getProduto().getCategoriaDoProduto()).append(" / ");
+        sb.append(getQuantidadePacotesEntrada()).append(" / ");
+        sb.append(getPrecoDaCompra()).append(" / ").append('\n');
+
+        return sb.toString();
     }
 }

@@ -4,12 +4,14 @@ import mercado.interfaces.InterGerenciadorDeDadosDAO;
 import mercado.interfaces.proprietario.InterProprietarioDAO;
 import mercado.model.entities.EntradaDeMercadoria;
 import mercado.model.entities.Produto;
+import mercado.util.FormataData;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
@@ -55,7 +57,7 @@ public class GerenciadorDeDadosDAO implements InterGerenciadorDeDadosDAO {
 
     // Escreve a linha inicial (ex.: cabeçalho) em UTF-8 quando a condição 'caminho' for verdadeira
     @Override
-    public void escritaDaPrimeiraLinha(Boolean caminho, String primeiraLinha,Path caminhoArquivo){
+    public Boolean escritaDaPrimeiraLinha(Boolean caminho, String primeiraLinha,Path caminhoArquivo){
         if(caminho){
             try {
                 // APPEND adiciona ao final; CREATE cria o arquivo caso ele ainda não exista
@@ -65,10 +67,12 @@ public class GerenciadorDeDadosDAO implements InterGerenciadorDeDadosDAO {
                         StandardCharsets.UTF_8,
                         StandardOpenOption.APPEND,
                         StandardOpenOption.CREATE);
+                return true;
             } catch (IOException e) {
                 throw new RuntimeException("Erro ao escrever a primeira linha do arquivo. ");
             }
         }
+        return false;
     }
 
     // Acrescenta uma linha de texto em UTF-8 no arquivo CSV informado; retorna true se bem-sucedido
@@ -89,14 +93,21 @@ public class GerenciadorDeDadosDAO implements InterGerenciadorDeDadosDAO {
     //montar linha do produto para csv
     public String montarLinhaProduto(EntradaDeMercadoria produto){
         return String.join(";",
-                String.valueOf(produto.getProduto().getDataValidade()),
+                produto.getProduto().getDataValidade().format(FormataData.formatarData),
                 String.valueOf(produto.getProduto().getCodigoDeBarra()),
                 produto.getProduto().getNomeProduto(),
                 String.valueOf(produto.getProduto().getPrecoDeVenda()),
                 String.valueOf(produto.getQuantidadePacotesEntrada()),
                 String.valueOf(produto.getPrecoDaCompra()),
-                String.valueOf(produto.getProduto().getCategoriaDoProduto()))
-                + System.lineSeparator();
+                String.valueOf(produto.getProduto().getCategoriaDoProduto()));
+    }
+
+    public List<String> leitorDeArquivo(Path caminho){
+        try (Stream<String> linhas = Files.lines(caminho,StandardCharsets.UTF_8)){
+            return linhas.toList();
+        } catch (Exception e) {
+            throw new RuntimeException("Erro ao ler arquivo. " , e);
+        }
     }
     // listar todos os produtos
 

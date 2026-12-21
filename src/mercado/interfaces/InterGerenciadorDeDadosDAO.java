@@ -3,6 +3,8 @@ package mercado.interfaces;
 import mercado.model.entities.EntradaDeMercadoria;
 
 import java.nio.file.Path;
+import java.util.List;
+import java.util.stream.Stream;
 
 // Contrato que define as operações de manipulação de pastas e arquivos CSV na camada de persistência
 public interface InterGerenciadorDeDadosDAO {
@@ -22,12 +24,14 @@ public interface InterGerenciadorDeDadosDAO {
     Boolean criarArquivoCsv(Path caminho);
 
     // Escreve a linha de cabeçalho inicial no arquivo CSV (recebendo um indicador booleano, o texto e o Path do arquivo)
-    void escritaDaPrimeiraLinha(Boolean caminho, String primeiraLinha,Path caminhoArquivo);
+    Boolean escritaDaPrimeiraLinha(Boolean caminho, String primeiraLinha,Path caminhoArquivo);
 
     // Acrescenta ou escreve uma linha de dados no arquivo CSV indicado e retorna se a operação teve sucesso
     Boolean escreverArquivoCsv(String linhaDaEscrita,Path caminho);
 
     String montarLinhaProduto(EntradaDeMercadoria produto);
+
+    List<String> leitorDeArquivo(Path caminho);
     // listar todos os produtos
 
     // atualizar produtos

@@ -1,6 +1,6 @@
 package mercado.controller;
 
-import mercado.interfaces.produto.InterProdutoDao;
+import mercado.interfaces.InterProdutoServ;
 import mercado.interfaces.proprietario.InterProprietarioDAO;
 import mercado.interfaces.proprietario.InterProprietarioController;
 import mercado.model.entities.EntradaDeMercadoria;
@@ -13,12 +13,12 @@ public class ProprietarioController implements InterProprietarioController {
 
     // Dependência da abstração do DAO para persistir ou consultar dados de proprietário
    private InterProprietarioDAO interProprietarioDAO;
-   private InterProdutoDao interProdutoDao;
+   private InterProdutoServ interProdutoServ;
 
     // Construtor com injeção de dependência do DAO
-   public ProprietarioController(InterProprietarioDAO interProprietarioDAO,InterProdutoDao interProdutoDao){
+   public ProprietarioController(InterProprietarioDAO interProprietarioDAO,InterProdutoServ interProdutoServ){
        this.interProprietarioDAO = interProprietarioDAO;
-       this.interProdutoDao = interProdutoDao;
+       this.interProdutoServ = interProdutoServ;
 
    }
 
@@ -41,10 +41,13 @@ public class ProprietarioController implements InterProprietarioController {
 
    }
    public void cadastraNovoProduto(EntradaDeMercadoria entradaDeMercadoria,Optional<Proprietario> proprietario){
-        interProdutoDao.cadastraProduto(entradaDeMercadoria,proprietario);
+       interProdutoServ.adicionarProduto(entradaDeMercadoria,proprietario);
    }
 
     public void adicionarProdutoExistente(String nomeDaPasta){
-        interProdutoDao.adicionarProdutoExistente(nomeDaPasta);
+        interProdutoServ.adicionarProdutoExistente(nomeDaPasta);
+    }
+    public <T> List<?> acessarEstoque(String nomeDaPasta, int numero){
+       return interProdutoServ.exibirProduto(nomeDaPasta,numero);
     }
 }

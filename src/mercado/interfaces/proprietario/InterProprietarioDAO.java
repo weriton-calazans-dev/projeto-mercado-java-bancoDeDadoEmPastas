@@ -12,14 +12,11 @@ public interface InterProprietarioDAO {
     // Persiste os dados de um novo proprietário (e sua loja) na camada de dados
     void executarProprietario(Proprietario proprietario);
 
-    void cadastraProprietario(Integer id, String nome,String cpf,String senha,String enderecoDaLoja,String nomeDaLoja);
+    void cadastraProprietario(Integer id, String nome, String cpf, String senha, String enderecoDaLoja, String nomeDaLoja);
 
     boolean verificacaoDeCadastroExiste(Proprietario proprietario);
 
-    // Executa ou prepara a consulta/acesso aos dados de um mercado já cadastrado
     Optional<Proprietario> acessarMercado(String cpf, String senha);
 
-    void adicionarProduto(String linhaProdutoCsv,Optional<Proprietario> proprietario);
 
-    void adicionarProdutoExistente(String nomeDaPasta);
 }

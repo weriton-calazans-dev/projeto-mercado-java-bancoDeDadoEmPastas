@@ -1,5 +1,6 @@
 package mercado.dao;
 
+
 import mercado.fabrica.FabricaObj;
 import mercado.interfaces.InterGerenciadorDeDadosDAO;
 import mercado.interfaces.proprietario.InterProprietarioDAO;
@@ -13,7 +14,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 // Implementa a persistência de dados do proprietário e a estrutura inicial de pastas/arquivos CSV
@@ -183,39 +183,4 @@ public class ProprietarioDAO implements InterProprietarioDAO {
         return null;
     }
 
-    public void adicionarProdutoExistente(String nomeDaPasta){
-        Path caminho = CaminhosDados.arquivoProdutoProntoCsv;
-
-        if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
-
-            if (interGerenciadorDeDadosDAO.verificadorCaminhoExiste(
-                    CaminhosDados.caminho.resolve(nomeDaPasta).resolve(CaminhosDados.arquivoProdutoCsv))) {
-
-                try (Stream<String> linhas = Files.lines(CaminhosDados.arquivoProdutoProntoCsv,StandardCharsets.UTF_8)) {
-                     linhas.forEach(linha -> interGerenciadorDeDadosDAO.escreverArquivoCsv(linha,
-                            CaminhosDados.caminho.resolve(nomeDaPasta).resolve(CaminhosDados.arquivoProdutoCsv)));
-
-
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
-                }
-            }
-        }
-    }
-
-    public void adicionarProduto(String linhaProdutoCsv,Optional<Proprietario> proprietario){
-
-        String idProprietario = String.valueOf(proprietario.get().getId());
-        String nomeProprietario = proprietario.get().getNomeProprietario();
-
-        Path caminho = CaminhosDados.caminho.resolve(idProprietario + "_" + nomeProprietario).resolve(CaminhosDados.arquivoProdutoCsv);
-        if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
-            try {
-                interGerenciadorDeDadosDAO.escreverArquivoCsv(linhaProdutoCsv,caminho);
-
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
-        }
-    }
 }

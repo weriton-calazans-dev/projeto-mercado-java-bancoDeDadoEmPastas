@@ -79,9 +79,9 @@ public interface InterLeituraScanner {
     }
 
     // Lê um código de barras inteiro e consome a quebra de linha pendente com nextLine()
-    default Integer codigoDeBarra(){
+    default Long codigoDeBarra(){
         System.out.println("Digite o número do código de barra: ");
-        Integer codigoDeBarra = input.nextInt();
+        Long codigoDeBarra = input.nextLong();
         input.nextLine();
         return codigoDeBarra;
     }

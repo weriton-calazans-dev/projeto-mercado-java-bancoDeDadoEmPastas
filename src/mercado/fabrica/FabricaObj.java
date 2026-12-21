@@ -8,6 +8,8 @@ import mercado.model.entities.EntradaDeMercadoria;
 import mercado.model.entities.Produto;
 import mercado.model.entities.Proprietario;
 import mercado.model.entities.enumeracao.CategoriaDoProduto;
+import mercado.service.ProdutoServ;
+import mercado.util.FormataData;
 import mercado.view.MenuProprietario;
 import mercado.view.PrimeiroMenu;
 
@@ -20,7 +22,7 @@ public class FabricaObj {
         Proprietario proprietarioObj = new Proprietario(id, nomeProprietario, cpf, senha, enderecoDaLoja, nomeDaLoja);
         return proprietarioObj;
     }
-    public static Produto produto(LocalDate dataValidade, Integer codigoDeBarra, String nomeProduto, BigDecimal precoDeVenda, CategoriaDoProduto categoriaDoProduto){
+    public static Produto produto(LocalDate dataValidade, Long codigoDeBarra, String nomeProduto, BigDecimal precoDeVenda, CategoriaDoProduto categoriaDoProduto){
         return new Produto(dataValidade,codigoDeBarra,nomeProduto,precoDeVenda,categoriaDoProduto);
     }
     public static EntradaDeMercadoria entradaDeMercadoria(Produto produto, Integer quantidadePacotesEntrada,BigDecimal precoDaCompra){
@@ -29,8 +31,9 @@ public class FabricaObj {
     public static PrimeiroMenu criarPrimeiroMenu() {
         GerenciadorDeDadosDAO gerenciadorDeDados = new GerenciadorDeDadosDAO();
         ProprietarioDAO proprietarioDAO = new ProprietarioDAO(gerenciadorDeDados);
-        ProdutoDAO produtoDAO = new ProdutoDAO(gerenciadorDeDados,proprietarioDAO);
-        ProprietarioController proprietarioController = new ProprietarioController(proprietarioDAO,produtoDAO);
+        ProdutoDAO produtoDAO = new ProdutoDAO(gerenciadorDeDados);
+        ProdutoServ produtoServ = new ProdutoServ(gerenciadorDeDados, produtoDAO);
+        ProprietarioController proprietarioController = new ProprietarioController(proprietarioDAO,produtoServ);
         MenuProprietario menuProprietario = new MenuProprietario(proprietarioController);
 
         return new PrimeiroMenu(menuProprietario);

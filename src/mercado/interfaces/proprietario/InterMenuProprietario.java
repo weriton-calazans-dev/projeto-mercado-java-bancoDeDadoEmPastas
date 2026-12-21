@@ -20,7 +20,7 @@ public interface InterMenuProprietario {
 
     void cadastraNovoProduto(Optional<Proprietario> proprietario);
 
-    void acessarEstoque();
+    void acessarEstoque(Optional<Proprietario> proprietario);
 
     void quantidadeDeProdutoVendido();
 }

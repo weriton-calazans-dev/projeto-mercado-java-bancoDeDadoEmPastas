@@ -3,6 +3,7 @@ package mercado.interfaces.proprietario;
 import mercado.model.entities.EntradaDeMercadoria;
 import mercado.model.entities.Proprietario;
 
+import java.util.List;
 import java.util.Optional;
 
 // Contrato que define as operações de controle disponíveis para o fluxo do proprietário
@@ -20,5 +21,7 @@ public interface InterProprietarioController {
     void cadastraNovoProduto(EntradaDeMercadoria entradaDeMercadoria,Optional<Proprietario> proprietario);
 
     void adicionarProdutoExistente(String nomeDaPasta);
+
+    <T> List<?> acessarEstoque(String nomeDaPasta, int numero);
 
 }

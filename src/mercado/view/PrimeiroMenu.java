@@ -1,6 +1,5 @@
 package mercado.view;
 
-import mercado.fabrica.FabricaObj;
 import mercado.interfaces.proprietario.InterMenuProprietario;
 
 // Classe de menu inicial que implementa InterLeituraScanner para herdar métodos padrão de leitura do console
@@ -52,14 +51,12 @@ public class PrimeiroMenu implements InterLeituraScanner {
 
                 switch (opcao){
                     // Se escolher "1", inicia o fluxo de cadastro de proprietário
-                    case "1" -> {
-                        interMenuProprietario.cadastraProprietario();
-                    }
+                    case "1" -> interMenuProprietario.cadastraProprietario();
+
 
                     // Se escolher "2", inicia o fluxo de acesso do proprietário
-                    case "2" -> {
-                        interMenuProprietario.acessarMercado();
-                    }
+                    case "2" -> interMenuProprietario.acessarMercado();
+
 
                     case "3" -> System.out.println("Obrigado por usar nosso app. ");
 

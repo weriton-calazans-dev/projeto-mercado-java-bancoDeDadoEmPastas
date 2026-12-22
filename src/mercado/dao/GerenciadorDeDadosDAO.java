@@ -1,9 +1,7 @@
 package mercado.dao;
 
 import mercado.interfaces.InterGerenciadorDeDadosDAO;
-import mercado.interfaces.proprietario.InterProprietarioDAO;
 import mercado.model.entities.EntradaDeMercadoria;
-import mercado.model.entities.Produto;
 import mercado.util.FormataData;
 
 import java.io.IOException;
@@ -11,11 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
-import java.time.LocalDate;
-import java.util.Arrays;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 // Implementa as operações de sistema de arquivos e escrita em CSV usando java.nio.file

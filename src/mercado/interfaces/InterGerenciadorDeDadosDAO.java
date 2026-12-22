@@ -4,7 +4,6 @@ import mercado.model.entities.EntradaDeMercadoria;
 
 import java.nio.file.Path;
 import java.util.List;
-import java.util.stream.Stream;
 
 // Contrato que define as operações de manipulação de pastas e arquivos CSV na camada de persistência
 public interface InterGerenciadorDeDadosDAO {

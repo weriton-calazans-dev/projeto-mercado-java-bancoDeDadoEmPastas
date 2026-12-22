@@ -1,7 +1,5 @@
 package mercado.util;
 
-import mercado.model.entities.Proprietario;
-
 import java.nio.file.Path;
 
 // Classe utilitária que centraliza os caminhos base e nomes de arquivos CSV usados na persistência

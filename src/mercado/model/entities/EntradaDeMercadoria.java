@@ -1,10 +1,7 @@
 package mercado.model.entities;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.Objects;
-
-import static mercado.util.FormataData.formatarData;
 
 public class EntradaDeMercadoria {
     private Produto produto;
@@ -30,6 +27,17 @@ public class EntradaDeMercadoria {
         return quantidadePacotesEntrada;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        EntradaDeMercadoria that = (EntradaDeMercadoria) o;
+        return Objects.equals(getProduto(), that.getProduto()) && Objects.equals(getPrecoDaCompra(), that.getPrecoDaCompra());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getProduto(), getPrecoDaCompra());
+    }
 
     @Override
     public String toString() {

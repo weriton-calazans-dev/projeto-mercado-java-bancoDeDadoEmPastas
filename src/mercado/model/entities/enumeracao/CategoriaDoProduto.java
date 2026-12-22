@@ -2,9 +2,9 @@ package mercado.model.entities.enumeracao;
 
 public enum CategoriaDoProduto {
     ALIMENTOS(1,"Alimentos"),
-    LIMPEZA(2,"Limpeza"),
-    BEBIDAS(3,"Bebidas"),
-    HORTIFRUTI(4,"Hortifruti");
+    BEBIDAS(2,"Bebidas"),
+    HORTIFRUTI(3,"Hortifruti"),
+    LIMPEZA(4,"Limpeza");
 
     private final int codigo;
     private final String descricao;

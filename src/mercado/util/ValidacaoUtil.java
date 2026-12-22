@@ -21,6 +21,16 @@ public class ValidacaoUtil {
 
     private static final String regraEntradaUsuario = "^[0-9]{1}$";
 
+    private static final String regraDataDeValidade =
+            "^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/\\d{4}$";
+
+    private static final String regraApenasNumero = "^[0-9]+$";
+
+    private static final String regraPreco = "^(?!0+(?:\\.0{1,2})?$)(0|[1-9]\\d*)(\\.\\d{1,2})?$";
+
+    private static final String regraCategoria = "^(ALIMENTOS|LIMPEZA|BEBIDAS|HORTIFRUTI)$";
+
+
     public static Boolean validarEntradaUsuario (String entrada){
         return entrada != null && entrada.strip().matches(regraEntradaUsuario);
     }
@@ -48,5 +58,21 @@ public class ValidacaoUtil {
     // Valida se o endereço da loja corresponde ao formato estruturado esperado
     public static Boolean validarEnderecoDaLoja(String enderecoDaLoja){
         return enderecoDaLoja != null && enderecoDaLoja.strip().matches(regraEnderecoDaLoja);
+    }
+
+    public static Boolean validarData(String data){
+        return data != null && data.strip().matches(regraDataDeValidade);
+    }
+
+    public static Boolean validarApenasNumero(String codigo){
+        return codigo != null && codigo.strip().matches(regraApenasNumero);
+    }
+
+    public static Boolean validarPreco(String preco){
+        return preco != null && preco.strip().matches(regraPreco);
+    }
+
+    public static Boolean validarCategoria(String categoria){
+        return categoria != null && categoria.strip().toUpperCase().matches(regraCategoria);
     }
 }

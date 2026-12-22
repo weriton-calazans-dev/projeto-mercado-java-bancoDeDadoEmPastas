@@ -1,19 +1,13 @@
 package mercado.dao;
 
 import mercado.interfaces.InterGerenciadorDeDadosDAO;
-import mercado.interfaces.InterProdutoServ;
 import mercado.interfaces.produto.InterProdutoDao;
-import mercado.model.entities.EntradaDeMercadoria;
-import mercado.model.entities.Produto;
 import mercado.model.entities.Proprietario;
 import mercado.util.CaminhosDados;
 
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Stream;
 
 public class ProdutoDAO implements InterProdutoDao {
 

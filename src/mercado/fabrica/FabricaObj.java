@@ -9,7 +9,6 @@ import mercado.model.entities.Produto;
 import mercado.model.entities.Proprietario;
 import mercado.model.entities.enumeracao.CategoriaDoProduto;
 import mercado.service.ProdutoServ;
-import mercado.util.FormataData;
 import mercado.view.MenuProprietario;
 import mercado.view.PrimeiroMenu;
 

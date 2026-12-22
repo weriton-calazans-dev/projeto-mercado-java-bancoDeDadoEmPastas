@@ -1,1 +1,25 @@
-Data de Validade;Código De Barra;Nome do Produto;Preço De Venda;Quantidade Pacotes Entrada;Preço Da Compra;Categoria
+Data de Validade;Código De Barra;Nome do Produto;Preço De Venda;Quantidade Pacotes Entrada;Preço Da Compra;Categoria15/03/2027;7891000100103;Arroz Branco Tipo 1 (5 kg);28.90;50;21.50;Alimentos
+22/04/2027;7891000100110;Feijão Carioca (1 kg);8.49;80;6.10;Alimentos
+10/06/2027;7891000100127;Açúcar Cristal (1 kg);4.79;100;3.40;Alimentos
+18/05/2027;7891000100134;Óleo de Soja (900 ml);7.29;60;5.45;Alimentos
+05/08/2027;7891000100141;Café Torrado e Moído (500 g);18.90;40;13.80;Alimentos
+12/09/2027;7891000100158;Macarrão Espaguete (500 g);4.29;90;2.95;Alimentos
+28/02/2027;7891000100165;Leite Integral UHT (1 L);5.49;120;4.10;Bebidas
+19/07/2027;7891000100172;Molho de Tomate Tradicional (300 g);2.49;110;1.65;Alimentos
+30/05/2027;7891000100189;Farinha de Trigo Tradicional (1 kg);5.19;50;3.70;Alimentos
+14/04/2027;7891000100196;Biscoito Cream Cracker (400 g);5.89;45;4.15;Alimentos
+09/11/2027;7891000100202;Sal Refinado Iodado (1 kg);2.29;70;1.40;Alimentos
+25/01/2027;7891000100219;Margarina com Sal (500 g);8.99;35;6.50;Alimentos
+03/02/2027;7891000100226;Queijo Mussarela Fatiado (200 g);11.90;30;8.60;Alimentos
+29/01/2027;7891000100233;Presunto Cozido Fatiado (200 g);8.50;30;5.90;Alimentos
+16/06/2027;7891000100240;Achocolatado em Pó (400 g);9.49;40;6.80;Alimentos
+07/09/2027;7891000100257;Refrigerante Cola (2 L);9.99;72;7.20;Bebidas
+19/12/2027;7891000100264;Água Mineral sem Gás (1,5 L);2.99;96;1.85;Bebidas
+04/05/2027;7891000100271;Suco Concentrado de Uva (500 ml);7.89;36;5.60;Bebidas
+15/06/2028;7891000100288;Detergente Líquido Neutro (500 ml);2.69;120;1.75;Limpeza
+20/08/2028;7891000100295;Sabão em Pó (1,6 kg);19.90;40;14.50;Limpeza
+10/10/2028;7891000100301;Água Sanitária (2 L);6.49;50;4.40;Limpeza
+22/12/2026;7891000100318;Cebola Branca (kg);5.99;40;3.80;Hortifruti
+24/12/2026;7891000100325;Tomate Italiano (kg);7.49;35;4.90;Hortifruti
+28/12/2026;7891000100332;Batata Inglesa Lavada (kg);4.89;50;3.10;Hortifruti
+21/12/2026;7891000100349;Alface Crespa (un.);3.29;30;1.80;Hortifruti

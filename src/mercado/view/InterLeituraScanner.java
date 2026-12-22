@@ -80,32 +80,56 @@ public interface InterLeituraScanner {
 
     // Lê um código de barras inteiro e consome a quebra de linha pendente com nextLine()
     default Long codigoDeBarra(){
-        System.out.println("Digite o número do código de barra: ");
-        Long codigoDeBarra = input.nextLong();
-        input.nextLine();
-        return codigoDeBarra;
+        String  codigoDeBarra;
+        Boolean validador = false;
+
+        do{
+            System.out.println("Digite o número do código de barra: ");
+            codigoDeBarra = input.nextLine();
+            validador =ValidacaoUtil.validarApenasNumero(codigoDeBarra);
+
+            if (!validador){
+                System.out.println("Código de barra invalido. ");
+            }
+
+        }while (validador == false);
+
+        return Long.valueOf(codigoDeBarra);
+
     }
 
     // Lê e retorna o preço de venda como BigDecimal (evita imprecisão de ponto flutuante em valores monetários)
-    default BigDecimal precoDeVenda(){
-        System.out.println("Digite o preço de venda: ");
-        BigDecimal precoDeVenda = new BigDecimal(input.nextLine());
-        return precoDeVenda;
+    default BigDecimal preco(){
+        String preco;
+        Boolean validar;
+        do{
+            System.out.println("Digite o preço de venda: ");
+            preco = input.nextLine();
+            validar = ValidacaoUtil.validarPreco(preco);
+            if (!validar){
+                System.out.println("Preço invalido");
+            }
+        }while (validar == false);
+
+        return new BigDecimal(preco);
+
     }
 
     // Lê e retorna a quantidade de pacotes na entrada de estoque
     default Integer quantidadePacoteEntrada(){
-        System.out.println("Digite a quantidade de pacote de entrada: ");
-        Integer quantidadePacoteEntrada = input.nextInt();
-        return quantidadePacoteEntrada;
-    }
+        String quantidadeStrin;
+        Boolean validar;
+        do{
+            System.out.println("Digite a quantidade de pacote de entrada: ");
+            quantidadeStrin = input.nextLine();
+            validar = ValidacaoUtil.validarApenasNumero(quantidadeStrin);
+            if (!validar){
+                System.out.println("Quantidade de pacotes invalido. ");
+            }
 
-    // Lê e retorna o preço de compra por pacote como BigDecimal
-    default BigDecimal precoDaCompra(){
-        System.out.println("Digite o valor da compro do produto por pacote: ");
-        BigDecimal precoDaCompra = input.nextBigDecimal();
-        input.nextLine();
-        return precoDaCompra;
+        }while (validar == false);
+
+        return Integer.parseInt(quantidadeStrin);
     }
 
     // Solicita e valida a senha repetidamente (mínimo de 6 dígitos segundo regra/mensagem)
@@ -160,6 +184,7 @@ public interface InterLeituraScanner {
 
     // Lê uma quantidade de pacotes inteira e limpa o buffer da quebra de linha com nextLine()
     default Integer quantidadeDePacote(){
+
         System.out.println("Digite a quantidade de pacote: ");
         Integer quantidadeDePacote = input.nextInt();
         input.nextLine();
@@ -167,26 +192,47 @@ public interface InterLeituraScanner {
     }
 
     default LocalDate dataDeValidade(){
-        System.out.println("Digite a data de validade do produto: dd/MM/yyyy ");
-        String dataValidadeStrin = input.nextLine();
-        try {
-            LocalDate dataDeValidade = LocalDate.parse(dataValidadeStrin,FormataData.formatarData);
-            return dataDeValidade;
-        } catch (RuntimeException e) {
-            throw new RuntimeException(e);
-        }
 
+        String dataValidadeStrin;
+        boolean validar;
+
+        do{
+            System.out.println("Digite a data de validade do produto: dd/MM/yyyy ");
+            dataValidadeStrin = input.nextLine();
+            validar = ValidacaoUtil.validarData(dataValidadeStrin);
+
+            if (!validar){
+                System.out.println("Data invalida. Tente novamente");
+            }
+
+        } while (validar == false);
+
+        LocalDate dataDeValidade = LocalDate.parse(dataValidadeStrin,FormataData.formatarData);
+
+        return dataDeValidade;
     }
+
     default String categoriaProduto(){
-        System.out.println("""
-                              Digite a categoria do produto
-                              Ex:
-                              ALIMENTOS
-                              LIMPESA
-                              BEBIDAS
-                              HORTIFRUTI\s  
-                              """);
-        return input.nextLine().toUpperCase();
+       String  categoria;
+       Boolean validar;
+
+       do{
+            System.out.println("""
+                                  Digite a categoria do produto
+                                  Ex:
+                                  ALIMENTOS
+                                  LIMPEZA
+                                  BEBIDAS
+                                  HORTIFRUTI\s  
+                                  """);
+            categoria = input.nextLine();
+            validar = ValidacaoUtil.validarCategoria(categoria);
+            if (!validar){
+                System.out.println("Categoria invalida. ");
+            }
+       } while (validar == false);
+
+        return categoria.strip().toUpperCase();
     }
     // Fecha o Scanner (atenção: fechar Scanner em System.in também encerra System.in na JVM)
     default void fecharScaner (){

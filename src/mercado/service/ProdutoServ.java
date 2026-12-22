@@ -1,6 +1,5 @@
 package mercado.service;
 
-import mercado.exceptions.DominiDeExceptions;
 import mercado.fabrica.FabricaObj;
 import mercado.interfaces.InterGerenciadorDeDadosDAO;
 import mercado.interfaces.InterProdutoServ;
@@ -10,18 +9,14 @@ import mercado.model.entities.Produto;
 import mercado.model.entities.Proprietario;
 import mercado.model.entities.enumeracao.CategoriaDoProduto;
 import mercado.util.CaminhosDados;
-import mercado.util.Codificador;
 import mercado.util.FormataData;
 
-import java.io.IOException;
 import java.math.BigDecimal;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Stream;
 
 public class ProdutoServ implements InterProdutoServ {
 
@@ -69,31 +64,33 @@ public class ProdutoServ implements InterProdutoServ {
            List<EntradaDeMercadoria> listaMercado = lista.stream()
                     .skip(1)
                     .map(String::strip)
-                   .filter(linha -> !linha.isBlank())
+                    .filter(linha -> !linha.isBlank())
                     .map(linha -> linha.split(";"))
-                   .filter(linha -> linha.length >= 7)
+                    .filter(linha -> linha.length >= 7)
                     .map(linha -> FabricaObj.entradaDeMercadoria(
                             new Produto(LocalDate.parse(linha[0], FormataData.formatarData)
                             ,Long.valueOf(linha[1])
                                     ,linha[2]
                                     , new BigDecimal(linha[3])
-                                    , CategoriaDoProduto.valueOf(linha[6].toUpperCase()))
+                                    , CategoriaDoProduto.valueOf(linha[6].strip().toUpperCase()))
                             ,Integer.valueOf(linha[4])
                             ,new BigDecimal(linha[5])))
+                    .sorted(Comparator.comparing(linha -> linha.getProduto().getCategoriaDoProduto()))
                     .toList();
 
            List<Produto> listraProduto = lista.stream()
-                   .skip(1)
-                   .map(String::strip)
-                   .filter(linha -> !linha.isBlank())
-                   .map(linha -> linha.split(";"))
-                   .filter(linha -> linha.length >= 7)
+                    .skip(1)
+                    .map(String::strip)
+                    .filter(linha -> !linha.isBlank())
+                    .map(linha -> linha.split(";"))
+                    .filter(linha -> linha.length >= 7)
                     .map(linha -> FabricaObj.produto(
                             LocalDate.parse(linha[0], FormataData.formatarData)
                                     ,Long.valueOf(linha[1])
                                     ,linha[2]
                                     , new BigDecimal(linha[3])
-                                    , CategoriaDoProduto.valueOf(linha[6].toUpperCase())))
+                                    , CategoriaDoProduto.valueOf(linha[6].strip().toUpperCase())))
+                    .sorted(Comparator.comparing(Produto::getNomeProduto))
                     .toList();
 
             if (numero == 1) {

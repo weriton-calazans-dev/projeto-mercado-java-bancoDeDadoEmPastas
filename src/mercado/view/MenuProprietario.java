@@ -5,7 +5,6 @@ import mercado.interfaces.proprietario.InterMenuProprietario;
 import mercado.interfaces.proprietario.InterProprietarioController;
 import mercado.model.entities.Proprietario;
 import mercado.model.entities.enumeracao.CategoriaDoProduto;
-import mercado.util.FormataData;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -120,9 +119,8 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
             case "3" -> {
 
             }
-            case "4" -> {
+            case "4" -> System.out.println("Obrigado por usar nosso app. ");
 
-            }
             case "0" -> {
 
                 String nomeDaPasta = proprietario.get().getId()+"_"+proprietario.get().getNomeProprietario();
@@ -149,9 +147,8 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
                     case "3" -> {
 
                     }
-                    case "4" -> {
+                    case "4" -> System.out.println("Obrigado por usar nosso app. ");
 
-                    }
                     default -> System.out.println("Opção não disponível no menu inicial.");
                 }
             }
@@ -164,9 +161,9 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
         LocalDate dataDeValidade = dataDeValidade();
         Long codigoDeBarra = codigoDeBarra();
         String nomeDoProduto = nomeProduto();
-        BigDecimal precoDeVenda = precoDeVenda();
+        BigDecimal precoDeVenda = preco();
         Integer quantidadePacotesEntrada = quantidadePacoteEntrada();
-        BigDecimal precoDaCompra = precoDaCompra();
+        BigDecimal precoDaCompra = preco();
         CategoriaDoProduto categoriaDoProduto = CategoriaDoProduto.valueOf(categoriaProduto());
 
         interProprietarioController.cadastraNovoProduto(FabricaObj.entradaDeMercadoria(

@@ -6,8 +6,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Objects;
 
-import static mercado.util.FormataData.formatarData;
-
 public class Produto {
     private String nomeProduto;
     private LocalDate dataValidade;
@@ -51,12 +49,12 @@ public class Produto {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Produto produto = (Produto) o;
-        return Objects.equals(getNomeProduto(), produto.getNomeProduto()) && Objects.equals(getCodigoDeBarra(), produto.getCodigoDeBarra()) && getCategoriaDoProduto() == produto.getCategoriaDoProduto();
+        return Objects.equals(getNomeProduto(), produto.getNomeProduto()) && Objects.equals(getDataValidade(), produto.getDataValidade()) && Objects.equals(getCodigoDeBarra(), produto.getCodigoDeBarra()) && getCategoriaDoProduto() == produto.getCategoriaDoProduto();
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getNomeProduto(), getCodigoDeBarra(), getCategoriaDoProduto());
+        return Objects.hash(getNomeProduto(), getDataValidade(), getCodigoDeBarra(), getCategoriaDoProduto());
     }
 
     @Override

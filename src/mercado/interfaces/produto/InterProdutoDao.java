@@ -1,13 +1,10 @@
 package mercado.interfaces.produto;
 
-import mercado.model.entities.EntradaDeMercadoria;
-import mercado.model.entities.Produto;
 import mercado.model.entities.Proprietario;
 
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Stream;
 
 public interface InterProdutoDao {
     boolean verificacaoDeCadastroExiste(Proprietario proprietario);

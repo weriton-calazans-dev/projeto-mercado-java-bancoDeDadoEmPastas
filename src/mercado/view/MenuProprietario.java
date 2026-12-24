@@ -3,6 +3,7 @@ package mercado.view;
 import mercado.fabrica.FabricaObj;
 import mercado.interfaces.proprietario.InterMenuProprietario;
 import mercado.interfaces.proprietario.InterProprietarioController;
+import mercado.model.entities.EntradaDeMercadoria;
 import mercado.model.entities.Proprietario;
 import mercado.model.entities.enumeracao.CategoriaDoProduto;
 
@@ -10,6 +11,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 // Classe de visualização responsável pelo menu e fluxo do proprietário no console
 public class MenuProprietario implements InterLeituraScanner, InterMenuProprietario {
@@ -86,7 +88,16 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
             proprietarioExiste
                     .map(Proprietario::getNomeProprietario)
                     .ifPresent(nome -> System.out.println("-----------Bem Vindo Dr. " + nome + "------------"));
-                
+
+            String nomeDaPasta = proprietarioExiste.get().getId()+"_"+proprietarioExiste.get().getNomeProprietario();
+
+            Set<EntradaDeMercadoria> produtoAtencao = interProprietarioController.verificacaoDoEstoque(nomeDaPasta);
+            if (!produtoAtencao.isEmpty()){
+                System.out.println("Atenção a este produtos do estoque. ");
+                System.out.println("Validade próxima do vencimento ou estoque baixo.");
+                produtoAtencao.forEach(System.out::println);
+
+            }
             menuDeAcesso(proprietarioExiste);
 
         } else{
@@ -97,14 +108,15 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
     }
 
     public void menuDeAcesso(Optional<Proprietario> proprietario){
+
         System.out.println("""
                                ----------Opções do Mercado------------
-                               1-> Dar entrada de mercadoria.
+                               1-> Entrada de mercadoria.
                                2-> Acessar estoque.
                                3-> Quantidade de produto vendido.
                                4-> Sair.
                                0-> Para colocar produtos cadastrado no seu mercado
-                                   Para teste.  \s
+                                   Para teste.\s
                                """);
         String opcao = escolhaUsuario();
 
@@ -178,7 +190,7 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
     public void acessarEstoque(Optional<Proprietario> proprietario) {
         String nomeDaPasta = proprietario.get().getId()+"_"+proprietario.get().getNomeProprietario();
 
-        List list = interProprietarioController.acessarEstoque(nomeDaPasta, 1);
+        List list = interProprietarioController.exibirProduto(nomeDaPasta, 1);
         System.out.println("-------------------------------Produtos do Estoque------------------------------");
         System.out.println();
         System.out.println(" Nome do produto / Data de Validade / Código de Barra / Valor de Venda / Categoria / Quantedade no Estoque / Preço de Compra / ");

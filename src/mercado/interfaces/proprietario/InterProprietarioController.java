@@ -5,6 +5,7 @@ import mercado.model.entities.Proprietario;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 // Contrato que define as operações de controle disponíveis para o fluxo do proprietário
 public interface InterProprietarioController {
@@ -22,6 +23,7 @@ public interface InterProprietarioController {
 
     void adicionarProdutoExistente(String nomeDaPasta);
 
-    <T> List<?> acessarEstoque(String nomeDaPasta, int numero);
+    <T> List<?> exibirProduto(String nomeDaPasta, int numero);
 
+    Set<EntradaDeMercadoria> verificacaoDoEstoque(String nomeDaPasta);
 }

@@ -47,7 +47,11 @@ public class ProprietarioController implements InterProprietarioController {
     public void adicionarProdutoExistente(String nomeDaPasta){
         interProdutoServ.adicionarProdutoExistente(nomeDaPasta);
     }
-    public <T> List<?> acessarEstoque(String nomeDaPasta, int numero){
+    public <T> List<?> exibirProduto(String nomeDaPasta, int numero){
        return interProdutoServ.exibirProduto(nomeDaPasta,numero);
+    }
+
+    public Set<EntradaDeMercadoria> verificacaoDoEstoque(String nomeDaPasta){
+       return interProdutoServ.verificacaoDoEstoque(nomeDaPasta);
     }
 }

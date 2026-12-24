@@ -14,9 +14,11 @@ import mercado.util.FormataData;
 import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class ProdutoServ implements InterProdutoServ {
 
@@ -50,7 +52,51 @@ public class ProdutoServ implements InterProdutoServ {
         Path caminho = CaminhosDados.caminho.resolve(idProprietario + "_" + nomeProprietario).resolve(CaminhosDados.arquivoProdutoCsv);
 
         if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
-                interProdutoDao.cadastraProduto(caminho,interGerenciadorDeDadosDAO.montarLinhaProduto(entradaDeMercadoria));
+
+            List<String> lista = interProdutoDao.exibirProduto(caminho);
+
+            List<EntradaDeMercadoria> listaMercado = lista.stream()
+                    .skip(1)
+                    .map(String::strip)
+                    .filter(linha -> !linha.isBlank())
+                    .map(linha -> linha.split(";"))
+                    .filter(linha -> linha.length >= 7)
+                    .map(linha -> FabricaObj.entradaDeMercadoria(
+                            new Produto(LocalDate.parse(linha[0], FormataData.formatarData)
+                                    ,Long.valueOf(linha[1])
+                                    ,linha[2]
+                                    , new BigDecimal(linha[3])
+                                    , CategoriaDoProduto.valueOf(linha[6].strip().toUpperCase()))
+                            ,Integer.valueOf(linha[4])
+                            ,new BigDecimal(linha[5])))
+                    .sorted(Comparator.comparing(linha -> linha.getProduto().getCategoriaDoProduto()))
+                    .collect(Collectors.toList());
+
+
+
+           List<EntradaDeMercadoria> produtoEstoque = listaMercado.stream()
+                   .filter(linha -> !linha.equals(entradaDeMercadoria))
+                                .collect(Collectors.toList());
+
+
+
+           if (listaMercado.size() > produtoEstoque.size()){
+
+               Optional<EntradaDeMercadoria> produto = listaMercado.stream()
+                   .filter(linha -> linha.equals(entradaDeMercadoria))
+                   .findFirst();
+
+               EntradaDeMercadoria produtoNovo = produto.get();
+               produtoNovo.quantidaPacoteEntrado(produtoNovo.getQuantidadePacotesEntrada(),entradaDeMercadoria.getQuantidadePacotesEntrada());
+               List<EntradaDeMercadoria> novoEstoque = produtoEstoque.stream().collect(Collectors.toList());
+               novoEstoque.add(produtoNovo);
+
+               interProdutoDao.cadastraProduto(caminho,novoEstoque,entradaDeMercadoria);
+           } else {
+               listaMercado.clear();
+               interProdutoDao.cadastraProduto(caminho,listaMercado,entradaDeMercadoria);
+           }
+
 
         }
     }
@@ -91,7 +137,7 @@ public class ProdutoServ implements InterProdutoServ {
                                     , new BigDecimal(linha[3])
                                     , CategoriaDoProduto.valueOf(linha[6].strip().toUpperCase())))
                     .sorted(Comparator.comparing(Produto::getNomeProduto))
-                    .toList();
+                    .collect(Collectors.toList());
 
             if (numero == 1) {
                 return listaMercado;
@@ -102,4 +148,5 @@ public class ProdutoServ implements InterProdutoServ {
         return null;
 
     }
+
 }

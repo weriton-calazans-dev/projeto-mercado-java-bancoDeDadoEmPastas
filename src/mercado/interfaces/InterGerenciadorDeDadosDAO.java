@@ -31,6 +31,8 @@ public interface InterGerenciadorDeDadosDAO {
     String montarLinhaProduto(EntradaDeMercadoria produto);
 
     List<String> leitorDeArquivo(Path caminho);
+
+    Boolean atualizacaoDeEstoque(Path caminho1,Path caminho2);
     // listar todos os produtos
 
     // atualizar produtos

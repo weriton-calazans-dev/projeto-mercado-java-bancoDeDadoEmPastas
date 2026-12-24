@@ -2,12 +2,14 @@ package mercado.dao;
 
 import mercado.interfaces.InterGerenciadorDeDadosDAO;
 import mercado.model.entities.EntradaDeMercadoria;
+import mercado.util.CaminhosDados;
 import mercado.util.FormataData;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.util.List;
 import java.util.stream.Stream;
@@ -84,6 +86,23 @@ public class GerenciadorDeDadosDAO implements InterGerenciadorDeDadosDAO {
             throw new RuntimeException("Erro ao escrever arquivo. ");
         }
     }
+
+    @Override
+    public Boolean atualizacaoDeEstoque(Path caminho1,Path caminho2){
+
+            try {
+                Files.move(
+                        caminho2
+                        ,caminho1
+                        ,StandardCopyOption.REPLACE_EXISTING);
+                return true;
+            } catch (IOException e) {
+                throw new RuntimeException("Erro ao escrever arquivo. ");
+            }
+
+    }
+
+
     //montar linha do produto para csv
     public String montarLinhaProduto(EntradaDeMercadoria produto){
         return String.join(";",

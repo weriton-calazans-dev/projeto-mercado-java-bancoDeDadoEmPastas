@@ -27,6 +27,10 @@ public class EntradaDeMercadoria {
         return quantidadePacotesEntrada;
     }
 
+    public int quantidaPacoteEntrado(int quantidadeExiste,int quantidadeEntrado){
+        return this.quantidadePacotesEntrada = quantidadeExiste + quantidadeEntrado;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
@@ -38,6 +42,7 @@ public class EntradaDeMercadoria {
     public int hashCode() {
         return Objects.hash(getProduto(), getPrecoDaCompra());
     }
+
 
     @Override
     public String toString() {

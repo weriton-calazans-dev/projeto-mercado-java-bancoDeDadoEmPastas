@@ -1,5 +1,6 @@
 package mercado.interfaces.produto;
 
+import mercado.model.entities.EntradaDeMercadoria;
 import mercado.model.entities.Proprietario;
 
 import java.nio.file.Path;
@@ -11,7 +12,7 @@ public interface InterProdutoDao {
 
     Optional<Proprietario> acessarMercado(String cpf, String senha);
 
-    void cadastraProduto(Path caminho, String linhaDoProduto);
+    void cadastraProduto(Path caminho, List<EntradaDeMercadoria> listaNova, EntradaDeMercadoria entradaDeMercadoria);
 
     void adicionarProdutoExistente(String nomeDaPasta);
 

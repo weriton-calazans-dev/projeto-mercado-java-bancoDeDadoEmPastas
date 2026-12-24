@@ -73,9 +73,18 @@ public interface InterLeituraScanner {
 
     // Lê e retorna o nome do produto
     default String nomeProduto(){
-        System.out.println("Digite o nome do produto: ");
-        String produto = input.nextLine();
-        return produto;
+        String nome;
+        Boolean validar = false;
+
+        do {
+            System.out.println("Digite o nome do produto: ");
+            nome = input.nextLine();
+            if (nome.isBlank()){
+                System.out.println("Nome invalido. ");
+            }
+        } while (validar == false);
+
+        return nome;
     }
 
     // Lê um código de barras inteiro e consome a quebra de linha pendente com nextLine()

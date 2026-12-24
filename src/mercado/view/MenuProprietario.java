@@ -99,7 +99,7 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
     public void menuDeAcesso(Optional<Proprietario> proprietario){
         System.out.println("""
                                ----------Opções do Mercado------------
-                               1-> Cadastra novo produto.
+                               1-> Dar entrada de mercadoria.
                                2-> Acessar estoque.
                                3-> Quantidade de produto vendido.
                                4-> Sair.
@@ -183,7 +183,7 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
         System.out.println();
         System.out.println(" Nome do produto / Data de Validade / Código de Barra / Valor de Venda / Categoria / Quantedade no Estoque / Preço de Compra / ");
         System.out.println();
-        list.stream().forEach(System.out::println);
+        list.forEach(System.out::println);
 
 
     }

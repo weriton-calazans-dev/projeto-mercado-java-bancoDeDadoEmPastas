@@ -2,7 +2,7 @@ package mercado.service;
 
 import mercado.fabrica.FabricaObj;
 import mercado.interfaces.InterGerenciadorDeDadosDAO;
-import mercado.interfaces.InterProdutoServ;
+import mercado.interfaces.produto.InterProdutoServ;
 import mercado.interfaces.produto.InterProdutoDao;
 import mercado.model.entities.EntradaDeMercadoria;
 import mercado.model.entities.Produto;
@@ -13,9 +13,7 @@ import mercado.util.FormataData;
 
 import java.math.BigDecimal;
 import java.nio.file.Path;
-import java.time.Duration;
 import java.time.LocalDate;
-import java.time.Period;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -57,26 +55,9 @@ public class ProdutoServ implements InterProdutoServ {
 
         if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
 
-            List<String> lista = interProdutoDao.exibirProduto(caminho);
+           List<String> lista = interProdutoDao.exibirProduto(caminho);
 
-            List<EntradaDeMercadoria> listaMercado = lista.stream()
-                    .skip(1)
-                    .map(String::strip)
-                    .filter(linha -> !linha.isBlank())
-                    .map(linha -> linha.split(";"))
-                    .filter(linha -> linha.length >= 7)
-                    .map(linha -> FabricaObj.entradaDeMercadoria(
-                            new Produto(LocalDate.parse(linha[0], FormataData.formatarData)
-                                    ,Long.valueOf(linha[1])
-                                    ,linha[2]
-                                    , new BigDecimal(linha[3])
-                                    , CategoriaDoProduto.valueOf(linha[6].strip().toUpperCase()))
-                            ,Integer.valueOf(linha[4])
-                            ,new BigDecimal(linha[5])))
-                    .sorted(Comparator.comparing(linha -> linha.getProduto().getCategoriaDoProduto()))
-                    .collect(Collectors.toList());
-
-
+           List<EntradaDeMercadoria> listaMercado = montaListaObjetoEntradaMercadoria(lista);
 
            List<EntradaDeMercadoria> produtoEstoque = listaMercado.stream()
                    .filter(linha -> !linha.equals(entradaDeMercadoria))
@@ -111,22 +92,8 @@ public class ProdutoServ implements InterProdutoServ {
         Path caminho = CaminhosDados.caminho.resolve(nomeDaPasta).resolve(CaminhosDados.arquivoProdutoCsv);
         if (interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
             List<String> lista = interProdutoDao.exibirProduto(caminho);
-           List<EntradaDeMercadoria> listaMercado = lista.stream()
-                    .skip(1)
-                    .map(String::strip)
-                    .filter(linha -> !linha.isBlank())
-                    .map(linha -> linha.split(";"))
-                    .filter(linha -> linha.length >= 7)
-                    .map(linha -> FabricaObj.entradaDeMercadoria(
-                            new Produto(LocalDate.parse(linha[0], FormataData.formatarData)
-                            ,Long.valueOf(linha[1])
-                                    ,linha[2]
-                                    , new BigDecimal(linha[3])
-                                    , CategoriaDoProduto.valueOf(linha[6].strip().toUpperCase()))
-                            ,Integer.valueOf(linha[4])
-                            ,new BigDecimal(linha[5])))
-                    .sorted(Comparator.comparing(linha -> linha.getProduto().getCategoriaDoProduto()))
-                    .toList();
+
+           List<EntradaDeMercadoria> listaMercado = montaListaObjetoEntradaMercadoria(lista);
 
            List<Produto> listraProduto = lista.stream()
                     .skip(1)
@@ -153,11 +120,17 @@ public class ProdutoServ implements InterProdutoServ {
     }
 
     public Set<EntradaDeMercadoria> verificacaoDoEstoque(String nomeDaPasta){
+
         Path caminho = CaminhosDados.caminho.resolve(nomeDaPasta).resolve(CaminhosDados.arquivoProdutoCsv);
+
         if (interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
+
             LocalDate hoje = LocalDate.now();
+
             List<String> estoque = interGerenciadorDeDadosDAO.leitorDeArquivo(caminho);
+
             List<EntradaDeMercadoria> listaMercado = montaListaObjetoEntradaMercadoria(estoque);
+
             List<EntradaDeMercadoria> produtoAtencao1 = listaMercado.stream()
                     .filter(linha -> {
                         LocalDate validade = linha.getProduto().getDataValidade();

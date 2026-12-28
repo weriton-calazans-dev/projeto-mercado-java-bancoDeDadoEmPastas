@@ -21,15 +21,6 @@ public class ProdutoDAO implements InterProdutoDao {
         this.interGerenciadorDeDadosDAO = interGerenciadorDeDadosDAO;
     }
 
-    @Override
-    public boolean verificacaoDeCadastroExiste(Proprietario proprietario) {
-        return false;
-    }
-
-    @Override
-    public Optional<Proprietario> acessarMercado(String cpf, String senha) {
-        return Optional.empty();
-    }
 
     public void cadastraProduto(Path caminho, List<EntradaDeMercadoria> listaNova,EntradaDeMercadoria entradaDeMercadoria){
 

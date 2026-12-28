@@ -19,10 +19,6 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
     // Dependência da camada de controle (abstração para cadastrar/gerenciar proprietário)
     private InterProprietarioController interProprietarioController;
 
-    // Construtor padrão sem argumentos
-    public MenuProprietario(){
-    }
-
     // Construtor que recebe e injeta o controller do proprietário
     public MenuProprietario(InterProprietarioController interProprietarioController){
         this.interProprietarioController = interProprietarioController;
@@ -92,10 +88,13 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
             String nomeDaPasta = proprietarioExiste.get().getId()+"_"+proprietarioExiste.get().getNomeProprietario();
 
             Set<EntradaDeMercadoria> produtoAtencao = interProprietarioController.verificacaoDoEstoque(nomeDaPasta);
+
             if (!produtoAtencao.isEmpty()){
+                System.out.println();
                 System.out.println("Atenção a este produtos do estoque. ");
                 System.out.println("Validade próxima do vencimento ou estoque baixo.");
                 produtoAtencao.forEach(System.out::println);
+                System.out.println();
 
             }
             menuDeAcesso(proprietarioExiste);
@@ -126,6 +125,24 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
             }
             case "2" -> {
                 acessarEstoque(proprietario);
+                System.out.println("""
+                               ----------Opções do Mercado------------
+                               1-> Entrada de mercadoria.
+                               2-> Quantidade de produto vendido.
+                               3-> Sair.\s
+                               """);
+                opcao = escolhaUsuario();
+                switch (opcao){
+                    case "1" -> cadastraNovoProduto(proprietario);
+
+                    case "2" ->{
+
+                    }
+
+                    case "3" -> System.out.println("Obrigado por usar nosso app. ");
+
+                    default -> System.out.println("Opção não disponível no menu inicial. ");
+                }
 
             }
             case "3" -> {

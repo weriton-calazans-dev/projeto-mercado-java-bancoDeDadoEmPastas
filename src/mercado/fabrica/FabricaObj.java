@@ -9,6 +9,7 @@ import mercado.model.entities.Produto;
 import mercado.model.entities.Proprietario;
 import mercado.model.entities.enumeracao.CategoriaDoProduto;
 import mercado.service.ProdutoServ;
+import mercado.service.ProprietarioServ;
 import mercado.view.MenuProprietario;
 import mercado.view.PrimeiroMenu;
 
@@ -32,7 +33,8 @@ public class FabricaObj {
         ProprietarioDAO proprietarioDAO = new ProprietarioDAO(gerenciadorDeDados);
         ProdutoDAO produtoDAO = new ProdutoDAO(gerenciadorDeDados);
         ProdutoServ produtoServ = new ProdutoServ(gerenciadorDeDados, produtoDAO);
-        ProprietarioController proprietarioController = new ProprietarioController(proprietarioDAO,produtoServ);
+        ProprietarioServ proprietarioServ = new ProprietarioServ(gerenciadorDeDados,proprietarioDAO);
+        ProprietarioController proprietarioController = new ProprietarioController(proprietarioServ,produtoServ);
         MenuProprietario menuProprietario = new MenuProprietario(proprietarioController);
 
         return new PrimeiroMenu(menuProprietario);

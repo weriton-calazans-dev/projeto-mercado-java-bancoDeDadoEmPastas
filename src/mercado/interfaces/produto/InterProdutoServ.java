@@ -1,4 +1,4 @@
-package mercado.interfaces;
+package mercado.interfaces.produto;
 
 import mercado.model.entities.EntradaDeMercadoria;
 import mercado.model.entities.Proprietario;

@@ -1,8 +1,8 @@
 package mercado.controller;
 
-import mercado.interfaces.InterProdutoServ;
-import mercado.interfaces.proprietario.InterProprietarioDAO;
+import mercado.interfaces.produto.InterProdutoServ;
 import mercado.interfaces.proprietario.InterProprietarioController;
+import mercado.interfaces.proprietario.InterProprietarioServ;
 import mercado.model.entities.EntradaDeMercadoria;
 import mercado.model.entities.Proprietario;
 
@@ -12,12 +12,12 @@ import java.util.*;
 public class ProprietarioController implements InterProprietarioController {
 
     // Dependência da abstração do DAO para persistir ou consultar dados de proprietário
-   private InterProprietarioDAO interProprietarioDAO;
+   private InterProprietarioServ interProprietarioServ;
    private InterProdutoServ interProdutoServ;
 
     // Construtor com injeção de dependência do DAO
-   public ProprietarioController(InterProprietarioDAO interProprietarioDAO,InterProdutoServ interProdutoServ){
-       this.interProprietarioDAO = interProprietarioDAO;
+   public ProprietarioController(InterProprietarioServ interProprietarioServ,InterProdutoServ interProdutoServ){
+       this.interProprietarioServ = interProprietarioServ;
        this.interProdutoServ = interProdutoServ;
 
    }
@@ -26,20 +26,26 @@ public class ProprietarioController implements InterProprietarioController {
     @Override
    public void cadastraProprietario(Integer id, String nome,String cpf,String senha,String enderecoDaLoja,String nomeDaLoja) {
        // Envia a entidade para ser salva na camada de dados
-       interProprietarioDAO.cadastraProprietario(id,nome,cpf,senha,enderecoDaLoja,nomeDaLoja);
+        interProprietarioServ.cadastraProprietario(id,nome,cpf,senha,enderecoDaLoja,nomeDaLoja);
 
     }
 
     @Override
     public boolean verificacaoDeCadastroExiste(Proprietario proprietario) {
-       return interProprietarioDAO.verificacaoDeCadastroExiste(proprietario);
+       return interProprietarioServ.verificacaoDeCadastroExiste(proprietario);
     }
 
     @Override
    public Optional<Proprietario> acessarMercado(String cpf, String senha){
-      return interProprietarioDAO.acessarMercado(cpf,senha);
+      return interProprietarioServ.acessarMercado(cpf,senha);
 
    }
+
+
+
+
+
+
    public void cadastraNovoProduto(EntradaDeMercadoria entradaDeMercadoria,Optional<Proprietario> proprietario){
        interProdutoServ.adicionarProduto(entradaDeMercadoria,proprietario);
    }

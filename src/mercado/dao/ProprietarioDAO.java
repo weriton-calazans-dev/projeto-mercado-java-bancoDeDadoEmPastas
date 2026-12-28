@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.Optional;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 // Implementa a persistência de dados do proprietário e a estrutura inicial de pastas/arquivos CSV
@@ -94,93 +94,23 @@ public class ProprietarioDAO implements InterProprietarioDAO {
 
     }
 
-    // Instancia a entidade Proprietario e delega a persistência ao DAO
-    @Override
-    public void cadastraProprietario(Integer id, String nome,String cpf,String senha,String enderecoDaLoja,String nomeDaLoja){
-        try {
-            Path caminho = CaminhosDados.caminho.resolve(CaminhosDados.arquivoCadastroProprietariosCsv);
-            if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
-
-                try(Stream<String> linhas = Files.lines(caminho, StandardCharsets.UTF_8)){
-
-                    List<Proprietario> listProprietario = linhas.skip(1)
-                            .filter(linha -> !linha.isBlank())
-                            .map(linha -> linha.split(";"))
-                            .filter(linha -> linha.length > 0)
-                            .map(linha -> FabricaObj.proprietarioObj(Integer.valueOf(linha[0]),linha[1],linha[2],linha[3],linha[4],linha[5]))
-                            .toList();
-                    Integer numeroIdNovo = listProprietario.stream()
-                            .reduce((n1,n2) -> n2)
-                            .map(Proprietario::getId)
-                            .orElse(0) + 1;
-
-                    // Envia a entidade para ser salva na camada de dados
-                    executarProprietario( FabricaObj.proprietarioObj(numeroIdNovo, nome ,cpf ,senha ,enderecoDaLoja ,nomeDaLoja));
-
-                }
-                catch (IOException e){
-                    throw new RuntimeException(e);
-                }
-            } else {
-                executarProprietario( FabricaObj.proprietarioObj(1, nome ,cpf ,senha ,enderecoDaLoja ,nomeDaLoja));
-            }
-
-        } catch (RuntimeException e) {
-            // Relança uma nova RuntimeException mantendo a mensagem original
-            throw new RuntimeException(e.getMessage(), e);
-        }
-    }
 
     @Override
-    public boolean verificacaoDeCadastroExiste(Proprietario proprietario) {
+    public List<Proprietario> listaProprietario(Path caminho) {
 
-        Path caminho = CaminhosDados.caminho.resolve(CaminhosDados.arquivoCadastroProprietariosCsv);
+        try (Stream<String> linhas = Files.lines(caminho, StandardCharsets.UTF_8)){
 
-        if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
+            return linhas.skip(1)
+                    .filter(linha -> !linha.isBlank())
+                    .map(linha -> linha.split(";"))
+                    .filter(linha -> linha.length > 0)
+                    .map(linha -> FabricaObj.proprietarioObj(
+                            Integer.valueOf(linha[0]),linha[1],linha[2],linha[3],linha[4],linha[5]))
+                    .collect(Collectors.toList());
 
-            try (Stream<String> linhas = Files.lines(caminho, StandardCharsets.UTF_8)){
-
-                return linhas.skip(1)
-                        .filter(linha -> !linha.isBlank())
-                        .map(linha -> linha.split(";"))
-                        .filter(linha -> linha.length > 0)
-                        .map(linha -> FabricaObj.proprietarioObj(
-                                Integer.valueOf(linha[0]),linha[1],linha[2],linha[3],linha[4],linha[5]))
-                        .anyMatch(linha ->linha.getCpf().equals(proprietario.getCpf()));
-
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
-
-        return false;
-    }
-
-    @Override
-    public Optional<Proprietario> acessarMercado(String cpf, String senha) {
-
-        Path caminho = CaminhosDados.caminho.resolve(CaminhosDados.arquivoCadastroProprietariosCsv);
-
-        if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
-
-            try (Stream<String> linhas = Files.lines(caminho, StandardCharsets.UTF_8)){
-
-                return linhas.skip(1)
-                        .filter(linha -> !linha.isBlank())
-                        .map(linha -> linha.split(";"))
-                        .filter(linha -> linha.length > 0)
-                        .map(linha -> FabricaObj.proprietarioObj(
-                                Integer.valueOf(linha[0]),linha[1],linha[2],linha[3],linha[4],linha[5]))
-                        .filter(linha -> linha.getCpf().equals(cpf))
-                        .filter(linha -> Codificador.verificaSenha(senha,linha.getSenha()))
-                        .findFirst();
-
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
-
-        return null;
     }
 
 }

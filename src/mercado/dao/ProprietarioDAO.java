@@ -49,28 +49,28 @@ public class ProprietarioDAO implements InterProprietarioDAO {
            // Escreve o cabeçalho no CSV geral de proprietários apenas se o arquivo ainda não existir
            interGerenciadorDeDadosDAO.escritaDaPrimeiraLinha(
                    interGerenciadorDeDadosDAO.verificadorCaminhoNaoExiste(caminhoArquivoProprietarios),
-                   "id;Nome;CPF;Senha;Endereço da Loja;Nome da Loja" + System.lineSeparator(),
+                   "id;Nome;CPF;Senha;Endereço da Loja;Nome da Loja",
                    caminhoArquivoProprietarios
             );
 
            // Escreve o cabeçalho do CSV de clientes da loja
            interGerenciadorDeDadosDAO.escritaDaPrimeiraLinha(
-                   interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminhoPastaProprietario.resolve(CaminhosDados.arquivoClienteCsv)),
-                   "Código Cliente;Nome do Cliente;Número do Celular" + System.lineSeparator(),
+                   interGerenciadorDeDadosDAO.verificadorCaminhoNaoExiste(caminhoPastaProprietario.resolve(CaminhosDados.arquivoClienteCsv)),
+                   "Código Cliente;Nome do Cliente;Número do Celular",
                    caminhoPastaProprietario.resolve(CaminhosDados.arquivoClienteCsv)
            );
 
            // Escreve o cabeçalho do CSV de produtos da loja
            interGerenciadorDeDadosDAO.escritaDaPrimeiraLinha(
-                   interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminhoPastaProprietario.resolve(CaminhosDados.arquivoProdutoCsv)),
-                   "Data de Validade;Código De Barra;Nome do Produto;Preço De Venda;Quantidade Pacotes Entrada;Preço Da Compra;Categoria" + System.lineSeparator(),
+                   interGerenciadorDeDadosDAO.verificadorCaminhoNaoExiste(caminhoPastaProprietario.resolve(CaminhosDados.arquivoProdutoCsv)),
+                   "Data de Validade;Código De Barra;Nome do Produto;Preço De Venda;Quantidade Pacotes Entrada;Preço Da Compra;Categoria",
                    caminhoPastaProprietario.resolve(CaminhosDados.arquivoProdutoCsv)
            );
 
            // Escreve o cabeçalho do CSV de vendas da loja
            interGerenciadorDeDadosDAO.escritaDaPrimeiraLinha(
-                   interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminhoPastaProprietario.resolve(CaminhosDados.arquivoVendasCsv)),
-                   "Código De Barra;Nome do Produto;Preço De Venda;Quantidade Vendida" + System.lineSeparator(),
+                   interGerenciadorDeDadosDAO.verificadorCaminhoNaoExiste(caminhoPastaProprietario.resolve(CaminhosDados.arquivoVendasCsv)),
+                   "Código De Barra;Nome do Produto;Preço De Venda;Quantidade Vendida",
                    caminhoPastaProprietario.resolve(CaminhosDados.arquivoVendasCsv)
            );
 
@@ -82,7 +82,7 @@ public class ProprietarioDAO implements InterProprietarioDAO {
                    Codificador.codificaSenha(String.valueOf(proprietario.getSenha())),
                    proprietario.getEnderecoDaLoja(),
                    proprietario.getNomeDaLoja()
-           ) + System.lineSeparator();
+           );
 
            // Grava a linha no CSV de proprietários
            interGerenciadorDeDadosDAO.escreverArquivoCsv(linhaProprietario,caminhoArquivoProprietarios);

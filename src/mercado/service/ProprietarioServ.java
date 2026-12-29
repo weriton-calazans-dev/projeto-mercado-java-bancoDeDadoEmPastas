@@ -31,6 +31,7 @@ public class ProprietarioServ implements InterProprietarioServ {
     public void cadastraProprietario(Integer id, String nome,String cpf,String senha,String enderecoDaLoja,String nomeDaLoja){
         try {
             Path caminho = CaminhosDados.caminho.resolve(CaminhosDados.arquivoCadastroProprietariosCsv);
+
             if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
 
                 List<Proprietario> listProprietario = interProprietarioDAO.listaProprietario(caminho);
@@ -85,6 +86,6 @@ public class ProprietarioServ implements InterProprietarioServ {
 
         }
 
-        return null;
+        return Optional.empty();
     }
 }

@@ -80,7 +80,7 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
 
         Optional<Proprietario> proprietarioExiste = interProprietarioController.acessarMercado(cpf,senha);
 
-        if (proprietarioExiste != null){
+        if (proprietarioExiste.isPresent()){
             proprietarioExiste
                     .map(Proprietario::getNomeProprietario)
                     .ifPresent(nome -> System.out.println("-----------Bem Vindo Dr. " + nome + "------------"));
@@ -102,6 +102,7 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
         } else{
             System.out.println("---------Proprietário não existente------------");
             proprietarioMenu();
+
         }
 
     }
@@ -190,9 +191,9 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
         LocalDate dataDeValidade = dataDeValidade();
         Long codigoDeBarra = codigoDeBarra();
         String nomeDoProduto = nomeProduto();
-        BigDecimal precoDeVenda = preco();
+        BigDecimal precoDeVenda = precoVenda();
         Integer quantidadePacotesEntrada = quantidadePacoteEntrada();
-        BigDecimal precoDaCompra = preco();
+        BigDecimal precoDaCompra = precoCompra();
         CategoriaDoProduto categoriaDoProduto = CategoriaDoProduto.valueOf(categoriaProduto());
 
         interProprietarioController.cadastraNovoProduto(FabricaObj.entradaDeMercadoria(

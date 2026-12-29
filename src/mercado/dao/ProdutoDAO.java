@@ -12,6 +12,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 public class ProdutoDAO implements InterProdutoDao {
 
@@ -46,16 +47,17 @@ public class ProdutoDAO implements InterProdutoDao {
        }
     }
 
-    public void adicionarProdutoExistente(String nomeDaPasta){
+    public void adicionarProdutoExistente(String nomeDaPasta, List<String> listaPronta){
 
-        List<String> arquivo = interGerenciadorDeDadosDAO.leitorDeArquivo(CaminhosDados.arquivoProdutoProntoCsv);
-
-        arquivo.forEach(linha -> interGerenciadorDeDadosDAO.escreverArquivoCsv(linha,
-                CaminhosDados.caminho.resolve(nomeDaPasta).resolve(CaminhosDados.arquivoProdutoCsv)));
+        if (!listaPronta.isEmpty()){
+            Path caminho = CaminhosDados.caminho.resolve(nomeDaPasta).resolve(CaminhosDados.arquivoProdutoCsv);
+            listaPronta.forEach(linha -> interGerenciadorDeDadosDAO.escreverArquivoCsv(linha, caminho));
+        }
 
     }
 
     public List <String> exibirProduto(Path caminho){
+
         List<String> listaProduto = interGerenciadorDeDadosDAO.leitorDeArquivo(caminho);
 
         return listaProduto;

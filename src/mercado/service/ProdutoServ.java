@@ -34,16 +34,22 @@ public class ProdutoServ implements InterProdutoServ {
         Path caminho = CaminhosDados.arquivoProdutoProntoCsv;
 
         if(interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminho)){
+            Path caminhoDoEstoque = CaminhosDados.caminho.resolve(nomeDaPasta).resolve(CaminhosDados.arquivoProdutoCsv);
+            if (interGerenciadorDeDadosDAO.verificadorCaminhoExiste(caminhoDoEstoque)) {
 
-            if (interGerenciadorDeDadosDAO.verificadorCaminhoExiste(
-                    CaminhosDados.caminho.resolve(nomeDaPasta).resolve(CaminhosDados.arquivoProdutoCsv))) {
-               interProdutoDao.adicionarProdutoExistente(nomeDaPasta);
+                List<String> listaExistente = interProdutoDao.exibirProduto(caminho);
+                List<String> listaDoEstoque = interProdutoDao.exibirProduto(caminhoDoEstoque);
+
+                List<String> listaPronta = listaExistente.stream()
+                        .skip(1)
+                        .map(String::strip)
+                        .filter(linha -> !linha.isBlank())
+                        .filter(linha -> !listaDoEstoque.contains(linha))
+                        .collect(Collectors.toList());
+
+               interProdutoDao.adicionarProdutoExistente(nomeDaPasta,listaPronta);
             }
         }
-    }
-
-    public int atualizandoQuantidadePacote(int quantidadeExiste,int quantidadeEntrado){
-        return  quantidadeExiste + quantidadeEntrado;
     }
 
     public void adicionarProduto(EntradaDeMercadoria entradaDeMercadoria,Optional<Proprietario> proprietario){
@@ -60,8 +66,8 @@ public class ProdutoServ implements InterProdutoServ {
            List<EntradaDeMercadoria> listaMercado = montaListaObjetoEntradaMercadoria(lista);
 
            List<EntradaDeMercadoria> produtoEstoque = listaMercado.stream()
-                   .filter(linha -> !linha.equals(entradaDeMercadoria))
-                                .collect(Collectors.toList());
+                                                                    .filter(linha -> !linha.equals(entradaDeMercadoria))
+                                                                    .collect(Collectors.toList());
 
 
 
@@ -72,9 +78,9 @@ public class ProdutoServ implements InterProdutoServ {
                    .findFirst();
 
                EntradaDeMercadoria produtoNovo = produto.get();
-               atualizandoQuantidadePacote(produtoNovo.getQuantidadePacotesEntrada(),entradaDeMercadoria.getQuantidadePacotesEntrada());
+               entradaDeMercadoria.atualizandoQuantidadePacote(produtoNovo.getQuantidadePacotesEntrada());
                List<EntradaDeMercadoria> novoEstoque = produtoEstoque.stream().collect(Collectors.toList());
-               novoEstoque.add(produtoNovo);
+               novoEstoque.add(entradaDeMercadoria);
 
                interProdutoDao.cadastraProduto(caminho,novoEstoque,entradaDeMercadoria);
            } else {
@@ -135,7 +141,7 @@ public class ProdutoServ implements InterProdutoServ {
                     .filter(linha -> {
                         LocalDate validade = linha.getProduto().getDataValidade();
                         long diasAteVencer = ChronoUnit.DAYS.between(hoje, validade);
-                        return Math.abs(diasAteVencer) < 10;
+                        return diasAteVencer <= 10;
                     })
                     .collect(Collectors.toList());
 

@@ -26,6 +26,9 @@ public class EntradaDeMercadoria {
     public Integer getQuantidadePacotesEntrada() {
         return quantidadePacotesEntrada;
     }
+    public void atualizandoQuantidadePacote(int quantidadeEntrado){
+         this.quantidadePacotesEntrada += quantidadeEntrado;
+    }
 
     @Override
     public boolean equals(Object o) {

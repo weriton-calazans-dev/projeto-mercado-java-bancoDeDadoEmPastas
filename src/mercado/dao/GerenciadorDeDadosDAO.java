@@ -59,7 +59,7 @@ public class GerenciadorDeDadosDAO implements InterGerenciadorDeDadosDAO {
                 // APPEND adiciona ao final; CREATE cria o arquivo caso ele ainda não exista
                 Files.writeString(
                         caminhoArquivo,
-                        primeiraLinha,
+                        primeiraLinha + System.lineSeparator(),
                         StandardCharsets.UTF_8,
                         StandardOpenOption.APPEND,
                         StandardOpenOption.CREATE);

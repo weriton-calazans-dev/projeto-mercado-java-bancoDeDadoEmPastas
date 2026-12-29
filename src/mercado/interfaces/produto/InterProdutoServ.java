@@ -11,8 +11,6 @@ public interface InterProdutoServ {
 
     void adicionarProduto(EntradaDeMercadoria entradaDeMercadoria,Optional<Proprietario> proprietario);
 
-    int atualizandoQuantidadePacote(int quantidadeExiste,int quantidadeEntrado);
-
     void adicionarProdutoExistente(String nomeDaPasta);
 
     <T> List<?> exibirProduto(String nomeDaPasta, int numero);

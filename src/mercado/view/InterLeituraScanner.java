@@ -74,12 +74,13 @@ public interface InterLeituraScanner {
     // Lê e retorna o nome do produto
     default String nomeProduto(){
         String nome;
-        Boolean validar = false;
+        Boolean validar ;
 
         do {
             System.out.println("Digite o nome do produto: ");
             nome = input.nextLine();
-            if (nome.isBlank()){
+            validar = !nome.isBlank();
+            if (!validar){
                 System.out.println("Nome invalido. ");
             }
         } while (validar == false);
@@ -90,7 +91,7 @@ public interface InterLeituraScanner {
     // Lê um código de barras inteiro e consome a quebra de linha pendente com nextLine()
     default Long codigoDeBarra(){
         String  codigoDeBarra;
-        Boolean validador = false;
+        Boolean validador ;
 
         do{
             System.out.println("Digite o número do código de barra: ");
@@ -108,11 +109,27 @@ public interface InterLeituraScanner {
     }
 
     // Lê e retorna o preço de venda como BigDecimal (evita imprecisão de ponto flutuante em valores monetários)
-    default BigDecimal preco(){
+    default BigDecimal precoVenda(){
         String preco;
         Boolean validar;
         do{
             System.out.println("Digite o preço de venda: ");
+            preco = input.nextLine();
+            validar = ValidacaoUtil.validarPreco(preco);
+            if (!validar){
+                System.out.println("Preço invalido");
+            }
+        }while (validar == false);
+
+        return new BigDecimal(preco);
+
+    }
+
+    default BigDecimal precoCompra(){
+        String preco;
+        Boolean validar;
+        do{
+            System.out.println("Digite o preço da compra: ");
             preco = input.nextLine();
             validar = ValidacaoUtil.validarPreco(preco);
             if (!validar){

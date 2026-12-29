@@ -9,33 +9,33 @@ public class PrimeiroMenu implements InterLeituraScanner {
     private InterMenuProprietario interMenuProprietario;
 
     // Construtor padrão sem argumentos
-    public PrimeiroMenu(){
+    public PrimeiroMenu() {
     }
 
     // Construtor com injeção da dependência do menu do proprietário
-    public PrimeiroMenu(InterMenuProprietario interMenuProprietario){
+    public PrimeiroMenu(InterMenuProprietario interMenuProprietario) {
         this.interMenuProprietario = interMenuProprietario;
     }
 
     // Retorna o texto formatado do menu inicial usando Text Block (Java 15+)
-    public String primeiroMenu(){
+    public String primeiroMenu() {
 
         // escrita com a formatação Text Blocks
-        return  """
-                   ---------------Bem Vindo----------------
-                   -------------Mercado Java---------------
-                   1-> Proprietário 
-                   2-> Cliente
-                   3-> Sair
-                   -------Digite o Número Correspondent----
-                   ----------------(1 ou 2)----------------\s 
-                   """;
+        return """
+                ---------------Bem Vindo----------------
+                -------------Mercado Java---------------
+                1-> Proprietário 
+                2-> Cliente
+                3-> Sair
+                -------Digite o Número Correspondent----
+                ----------------(1 ou 2)----------------\s 
+                """;
 
 
     }
 
     // Lê a escolha do usuário no menu inicial e direciona o fluxo
-    public void opcaoPrimeiroMenu(){
+    public void opcaoPrimeiroMenu() {
 
         // Lê a opção digitada no console via método default da interface
         String opcaoUsuario = escolhaUsuario();
@@ -49,7 +49,7 @@ public class PrimeiroMenu implements InterLeituraScanner {
                 // Lê a próxima escolha do usuário após abrir o menu do proprietário
                 String opcao = escolhaUsuario();
 
-                switch (opcao){
+                switch (opcao) {
                     // Se escolher "1", inicia o fluxo de cadastro de proprietário
                     case "1" -> interMenuProprietario.cadastraProprietario();
 
@@ -57,7 +57,7 @@ public class PrimeiroMenu implements InterLeituraScanner {
                     // Se escolher "2", inicia o fluxo de acesso do proprietário
                     case "2" -> interMenuProprietario.acessarMercado();
 
-
+                    // Encerra o fluxo sem executar ação adicional
                     case "3" -> System.out.println("Obrigado por usar nosso app. ");
 
                     default -> System.out.println("Opção não disponível no menu inicial.");
@@ -69,15 +69,10 @@ public class PrimeiroMenu implements InterLeituraScanner {
 
             }
 
+            // Encerra o fluxo sem executar ação adicional
             case "3" -> System.out.println("Obrigado por usar nosso app. ");
 
             default -> System.out.println("Opção não disponível no menu inicial.");
-
-
         }
-
-
     }
-
-
 }

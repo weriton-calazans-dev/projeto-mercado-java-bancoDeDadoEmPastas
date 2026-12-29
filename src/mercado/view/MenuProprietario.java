@@ -20,42 +20,43 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
     private InterProprietarioController interProprietarioController;
 
     // Construtor que recebe e injeta o controller do proprietário
-    public MenuProprietario(InterProprietarioController interProprietarioController){
+    public MenuProprietario(InterProprietarioController interProprietarioController) {
         this.interProprietarioController = interProprietarioController;
     }
 
     // Exibe as opções iniciais da área do proprietário no console
-    public void proprietarioMenu(){
+    public void proprietarioMenu() {
         System.out.println("-----------------Bem Vindo---------------\n" +
-                           "-------------Area do Proprietário--------\n" +
-                           " 1-> Cadastra um novo mercado\n" +
-                           " 2-> Acessar seu mercado\n" +
-                           " 3-> Sair\n" +
-                           "---------Digite o Número Correspondent----\n" +
-                           "------------------(1 ou 2)----------------\n");
+                "-------------Area do Proprietário--------\n" +
+                " 1-> Cadastra um novo mercado\n" +
+                " 2-> Acessar seu mercado\n" +
+                " 3-> Sair\n" +
+                "---------Digite o Número Correspondent----\n" +
+                "------------------(1 ou 2)----------------\n");
     }
 
     // Coleta os dados do proprietário e da loja via console e envia ao controller
     @Override
     public void cadastraProprietario() {
-        try{
+        try {
             System.out.println("-----------Cadastro do Proprietário-------------");
             System.out.println();
 
             // Lê e valida cada campo usando os métodos default herdados de InterLeituraScanner
             Integer id = null;
-            String nome= leituraNome();
+            String nome = leituraNome();
             String cpf = leituraCpf();
             String senha = senha();
             String enderecoDaLoja = enderecoDaLoja();
             String nomeDaLoja = nomeDaLoja();
 
-            // Delega a regra de negócio e persistência ao controller
-            if (interProprietarioController.verificacaoDeCadastroExiste(FabricaObj.proprietarioObj(id, nome, cpf, senha, enderecoDaLoja, nomeDaLoja))){
+            // Impede cadastro duplicado para o mesmo CPF
+            if (interProprietarioController.verificacaoDeCadastroExiste(FabricaObj.proprietarioObj(id, nome, cpf, senha, enderecoDaLoja, nomeDaLoja))) {
                 System.out.println("Proprietário já cadastrado.");
                 return;
             }
 
+            // Delega a geração de ID e persistência ao controller
             interProprietarioController.cadastraProprietario(id, nome, cpf, senha, enderecoDaLoja, nomeDaLoja);
 
             // Confirma o cadastro apenas se nenhuma exceção for lançada acima
@@ -69,7 +70,7 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
         }
     }
 
-    // Método reservado para o fluxo de acesso a um mercado já existente
+    // Autentica o proprietário, exibe alertas de estoque e abre o menu do mercado
     public void acessarMercado() {
 
         System.out.println("-----------Acessar Mercado-------------");
@@ -78,18 +79,19 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
         String cpf = leituraCpf();
         String senha = senha();
 
-        Optional<Proprietario> proprietarioExiste = interProprietarioController.acessarMercado(cpf,senha);
+        Optional<Proprietario> proprietarioExiste = interProprietarioController.acessarMercado(cpf, senha);
 
-        if (proprietarioExiste.isPresent()){
+        if (proprietarioExiste.isPresent()) {
             proprietarioExiste
                     .map(Proprietario::getNomeProprietario)
                     .ifPresent(nome -> System.out.println("-----------Bem Vindo Dr. " + nome + "------------"));
 
-            String nomeDaPasta = proprietarioExiste.get().getId()+"_"+proprietarioExiste.get().getNomeProprietario();
+            String nomeDaPasta = proprietarioExiste.get().getId() + "_" + proprietarioExiste.get().getNomeProprietario();
 
             Set<EntradaDeMercadoria> produtoAtencao = interProprietarioController.verificacaoDoEstoque(nomeDaPasta);
 
-            if (!produtoAtencao.isEmpty()){
+            // Exibe alerta caso existam produtos vencendo em breve ou com estoque baixo
+            if (!produtoAtencao.isEmpty()) {
                 System.out.println();
                 System.out.println("Atenção a este produtos do estoque. ");
                 System.out.println("Validade próxima do vencimento ou estoque baixo.");
@@ -99,44 +101,44 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
             }
             menuDeAcesso(proprietarioExiste);
 
-        } else{
+        } else {
             System.out.println("---------Proprietário não existente------------");
-            proprietarioMenu();
-
         }
 
     }
 
-    public void menuDeAcesso(Optional<Proprietario> proprietario){
+    // Exibe e roteia as ações disponíveis dentro do mercado autenticado
+    public void menuDeAcesso(Optional<Proprietario> proprietario) {
 
         System.out.println("""
-                               ----------Opções do Mercado------------
-                               1-> Entrada de mercadoria.
-                               2-> Acessar estoque.
-                               3-> Quantidade de produto vendido.
-                               4-> Sair.
-                               0-> Para colocar produtos cadastrado no seu mercado
-                                   Para teste.\s
-                               """);
+                ----------Opções do Mercado------------
+                1-> Entrada de mercadoria.
+                2-> Acessar estoque.
+                3-> Quantidade de produto vendido.
+                4-> Sair.
+                0-> Para colocar produtos cadastrado no seu mercado
+                    Para teste.\s
+                """);
+
         String opcao = escolhaUsuario();
 
-        switch (opcao){
+        switch (opcao) {
             case "1" -> {
                 cadastraNovoProduto(proprietario);
             }
             case "2" -> {
                 acessarEstoque(proprietario);
                 System.out.println("""
-                               ----------Opções do Mercado------------
-                               1-> Entrada de mercadoria.
-                               2-> Quantidade de produto vendido.
-                               3-> Sair.\s
-                               """);
+                        ----------Opções do Mercado------------
+                        1-> Entrada de mercadoria.
+                        2-> Quantidade de produto vendido.
+                        3-> Sair.\s
+                        """);
                 opcao = escolhaUsuario();
-                switch (opcao){
+                switch (opcao) {
                     case "1" -> cadastraNovoProduto(proprietario);
 
-                    case "2" ->{
+                    case "2" -> {
 
                     }
 
@@ -153,18 +155,18 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
 
             case "0" -> {
 
-                String nomeDaPasta = proprietario.get().getId()+"_"+proprietario.get().getNomeProprietario();
+                String nomeDaPasta = proprietario.get().getId() + "_" + proprietario.get().getNomeProprietario();
                 interProprietarioController.adicionarProdutoExistente(nomeDaPasta);
 
                 System.out.println("Produtos para teste colocado com sucesso. ");
 
                 System.out.println("""
-                                       ----------Opções do Mercado------------
-                                       1-> Cadastra novo produto
-                                       2-> Acessar estoque
-                                       3-> Quantidade de produto vendido
-                                       4-> Sair
-                                       """);
+                        ----------Opções do Mercado------------
+                        1-> Cadastra novo produto
+                        2-> Acessar estoque
+                        3-> Quantidade de produto vendido
+                        4-> Sair
+                        """);
                 opcao = escolhaUsuario();
 
                 switch (opcao) {
@@ -186,6 +188,7 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
         }
     }
 
+    // Coleta os campos de um novo lote e envia ao controller para cadastro/atualização
     @Override
     public void cadastraNovoProduto(Optional<Proprietario> proprietario) {
         LocalDate dataDeValidade = dataDeValidade();
@@ -204,9 +207,10 @@ public class MenuProprietario implements InterLeituraScanner, InterMenuProprieta
 
     }
 
+    // Consulta e imprime os itens atuais do estoque da loja
     @Override
     public void acessarEstoque(Optional<Proprietario> proprietario) {
-        String nomeDaPasta = proprietario.get().getId()+"_"+proprietario.get().getNomeProprietario();
+        String nomeDaPasta = proprietario.get().getId() + "_" + proprietario.get().getNomeProprietario();
 
         List list = interProprietarioController.exibirProduto(nomeDaPasta, 1);
         System.out.println("-------------------------------Produtos do Estoque------------------------------");

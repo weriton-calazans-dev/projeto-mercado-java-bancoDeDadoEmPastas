@@ -8,56 +8,58 @@ import mercado.model.entities.Proprietario;
 
 import java.util.*;
 
-// Implementa as operações de controle do proprietário, mediando a view e a camada de persistência (DAO)
+// Implementa as operações de controle do proprietário, mediando a view e a camada de serviço (Service)
 public class ProprietarioController implements InterProprietarioController {
 
-    // Dependência da abstração do DAO para persistir ou consultar dados de proprietário
-   private InterProprietarioServ interProprietarioServ;
-   private InterProdutoServ interProdutoServ;
+    // Dependências da camada de serviço para regras de negócio de proprietário e produtos
+    private InterProprietarioServ interProprietarioServ;
+    private InterProdutoServ interProdutoServ;
 
-    // Construtor com injeção de dependência do DAO
-   public ProprietarioController(InterProprietarioServ interProprietarioServ,InterProdutoServ interProdutoServ){
-       this.interProprietarioServ = interProprietarioServ;
-       this.interProdutoServ = interProdutoServ;
-
-   }
-
-    // Instancia a entidade Proprietario e delega a persistência ao DAO
-    @Override
-   public void cadastraProprietario(Integer id, String nome,String cpf,String senha,String enderecoDaLoja,String nomeDaLoja) {
-       // Envia a entidade para ser salva na camada de dados
-        interProprietarioServ.cadastraProprietario(id,nome,cpf,senha,enderecoDaLoja,nomeDaLoja);
+    // Construtor com injeção de dependência dos serviços
+    public ProprietarioController(InterProprietarioServ interProprietarioServ, InterProdutoServ interProdutoServ) {
+        this.interProprietarioServ = interProprietarioServ;
+        this.interProdutoServ = interProdutoServ;
 
     }
 
+    // Delega o cadastro de um novo proprietário para a camada de serviço
+    @Override
+    public void cadastraProprietario(Integer id, String nome, String cpf, String senha, String enderecoDaLoja, String nomeDaLoja) {
+        // Envia a entidade para ser salva na camada de dados
+        interProprietarioServ.cadastraProprietario(id, nome, cpf, senha, enderecoDaLoja, nomeDaLoja);
+
+    }
+
+    // Verifica se já existe cadastro para o proprietário informado
     @Override
     public boolean verificacaoDeCadastroExiste(Proprietario proprietario) {
-       return interProprietarioServ.verificacaoDeCadastroExiste(proprietario);
+        return interProprietarioServ.verificacaoDeCadastroExiste(proprietario);
     }
 
+    // Autentica CPF e senha e retorna o proprietário caso existam correspondentes
     @Override
-   public Optional<Proprietario> acessarMercado(String cpf, String senha){
-      return interProprietarioServ.acessarMercado(cpf,senha);
+    public Optional<Proprietario> acessarMercado(String cpf, String senha) {
+        return interProprietarioServ.acessarMercado(cpf, senha);
 
-   }
+    }
 
+    // Registra uma nova entrada de mercadoria no estoque do proprietário informado
+    public void cadastraNovoProduto(EntradaDeMercadoria entradaDeMercadoria, Optional<Proprietario> proprietario) {
+        interProdutoServ.adicionarProduto(entradaDeMercadoria, proprietario);
+    }
 
-
-
-
-
-   public void cadastraNovoProduto(EntradaDeMercadoria entradaDeMercadoria,Optional<Proprietario> proprietario){
-       interProdutoServ.adicionarProduto(entradaDeMercadoria,proprietario);
-   }
-
-    public void adicionarProdutoExistente(String nomeDaPasta){
+    // Copia produtos pré-cadastrados de teste para a pasta do mercado
+    public void adicionarProdutoExistente(String nomeDaPasta) {
         interProdutoServ.adicionarProdutoExistente(nomeDaPasta);
     }
-    public <T> List<?> exibirProduto(String nomeDaPasta, int numero){
-       return interProdutoServ.exibirProduto(nomeDaPasta,numero);
+
+    // Retorna a lista de produtos (EntradaDeMercadoria ou Produto, conforme 'numero')
+    public <T> List<?> exibirProduto(String nomeDaPasta, int numero) {
+        return interProdutoServ.exibirProduto(nomeDaPasta, numero);
     }
 
-    public Set<EntradaDeMercadoria> verificacaoDoEstoque(String nomeDaPasta){
-       return interProdutoServ.verificacaoDoEstoque(nomeDaPasta);
+    // Retorna os itens em atenção (validade próxima ou estoque baixo)
+    public Set<EntradaDeMercadoria> verificacaoDoEstoque(String nomeDaPasta) {
+        return interProdutoServ.verificacaoDoEstoque(nomeDaPasta);
     }
 }

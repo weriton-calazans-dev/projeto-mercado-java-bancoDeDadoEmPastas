@@ -20,5 +20,6 @@ public class CaminhosDados {
     // Nome/caminho relativo do arquivo CSV de vendas
     public final static Path arquivoVendasCsv = Path.of("Vendas.csv");
 
+    // Caminho do CSV base com produtos prontos para popular ambientes de teste
     public final static Path arquivoProdutoProntoCsv = Path.of("src","mercado", "util","ProdutosPronto.csv");
 }

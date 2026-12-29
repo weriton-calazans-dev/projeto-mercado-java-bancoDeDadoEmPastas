@@ -23,19 +23,19 @@ public interface InterGerenciadorDeDadosDAO {
     Boolean criarArquivoCsv(Path caminho);
 
     // Escreve a linha de cabeçalho inicial no arquivo CSV (recebendo um indicador booleano, o texto e o Path do arquivo)
-    Boolean escritaDaPrimeiraLinha(Boolean caminho, String primeiraLinha,Path caminhoArquivo);
+    Boolean escritaDaPrimeiraLinha(Boolean caminho, String primeiraLinha, Path caminhoArquivo);
 
     // Acrescenta ou escreve uma linha de dados no arquivo CSV indicado e retorna se a operação teve sucesso
-    Boolean escreverArquivoCsv(String linhaDaEscrita,Path caminho);
+    Boolean escreverArquivoCsv(String linhaDaEscrita, Path caminho);
 
+    // Converte um objeto EntradaDeMercadoria em uma linha formatada para CSV
     String montarLinhaProduto(EntradaDeMercadoria produto);
 
+    // Lê as linhas de um arquivo no caminho informado
     List<String> leitorDeArquivo(Path caminho);
 
-    Boolean atualizacaoDeEstoque(Path caminho1,Path caminho2);
-    // listar todos os produtos
-
-    // atualizar produtos
+    // Substitui o arquivo de estoque atual (caminho1) pelo arquivo atualizado (caminho2)
+    Boolean atualizacaoDeEstoque(Path caminho1, Path caminho2);
 
     // deletar produtos
 

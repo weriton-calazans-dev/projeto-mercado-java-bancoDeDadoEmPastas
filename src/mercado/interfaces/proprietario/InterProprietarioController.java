@@ -12,18 +12,23 @@ public interface InterProprietarioController {
 
     // Em interfaces Java, métodos sem corpo são implicitamente 'public' e 'abstract'.
     // Cadastra um novo proprietário e sua loja com os dados informados pela view
-    void cadastraProprietario(Integer id, String nome, String cpf, String senha, String enderecoDaLoja,String nomeDaLoja);
+    void cadastraProprietario(Integer id, String nome, String cpf, String senha, String enderecoDaLoja, String nomeDaLoja);
 
+    // Verifica se já existe um proprietário cadastrado com o mesmo CPF
     boolean verificacaoDeCadastroExiste(Proprietario proprietario);
 
     // Inicia ou processa o fluxo de acesso a um mercado já cadastrado
     Optional<Proprietario> acessarMercado(String cpf, String senha);
 
-    void cadastraNovoProduto(EntradaDeMercadoria entradaDeMercadoria,Optional<Proprietario> proprietario);
+    // Registra uma nova entrada de mercadoria para o proprietário
+    void cadastraNovoProduto(EntradaDeMercadoria entradaDeMercadoria, Optional<Proprietario> proprietario);
 
+    // Copia produtos de teste para a pasta do mercado
     void adicionarProdutoExistente(String nomeDaPasta);
 
+    // Exibe os produtos do estoque no formato solicitado
     <T> List<?> exibirProduto(String nomeDaPasta, int numero);
 
+    // Retorna os produtos que exigem atenção no estoque
     Set<EntradaDeMercadoria> verificacaoDoEstoque(String nomeDaPasta);
 }
